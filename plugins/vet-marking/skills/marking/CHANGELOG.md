@@ -1,5 +1,29 @@
 ﻿# Changelog
 
+## v2.14.0 — 4 November 2026
+
+### Margin notes stay on the column, and only the latest attempt is on the right
+
+- **Leftover items no longer hide each other.** Each tool restarted the stack of items with no question to pin to, so items from different tools in one file landed on the same spot. The stack now runs across the whole copy.
+
+- **The drift.** Word mode 15 measures a shape anchored in a table cell from the cell's left edge, ignoring `layoutInCell="0"` and `relativeFrom="page"`, so boxes slid right by their cell's position and some left the paper. Files in mode 14 were unaffected, which is why only some drifted. `Get-MarginNoteLayout` (Lib-Docx) now subtracts the cell's left edge in mode 15.
+- **Mixed sections.** The column came from the first section only. Each note now reads its own section.
+- **Stacking.** `Remove-PriorMarginNotes` takes earlier attempts' boxes and pointers off a stacked copy and undoes earlier page widenings. Outcome lines on the left and feedback pages are untouched.
+- **Locked.** Boxes and pointers are written with `locked="1"`.
+- **Gate.** New check `MarginNotesLocked`. A copy built before this version fails it and is fixed by rebuilding.
+
+## v2.13.1 — 15 October 2026
+
+### The gate no longer names the builder's own task block as an escaped verdict
+
+`MarkedCopyInAnswerSpace` counts outcome lines that sit loose in body text. Where at least 60% of a document's verdicts are in boxes, it names every loose one as having escaped into body text. The builder's observation block (stacked copy, sheet not in the file) was already exempt.
+
+A task block was not. A block placed with `placeAfterTable`, or anchored after the previous attempt's block on a stacked copy, has the shape `<prefix>ASSESSOR COMMENT — <ref>`, then the comment, then the outcome line. It sits at body level by design.
+
+On a stacked CPCWHS1001 copy, the 14 boxed question verdicts carried the file past the threshold. All four attempt-3 task verdicts were then named as escaped. The gate now exempts a loose outcome line only where a heading naming a task this ledger judges sits within six paragraphs above it.
+
+**On a stacked copy, anchor each task on the previous attempt's block.** Use `anchor` = `ASSESSOR COMMENT — Activity N` and `endAnchor` = the next heading, with `placeAfterTable: false`. Without that anchor, the walk-back can land the new block above the student's work.
+
 ## v2.13.0 — 13 October 2026
 
 Merges the 23 Sep – 13 Oct work of the second working machine onto v2.12.3.

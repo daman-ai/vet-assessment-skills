@@ -520,6 +520,21 @@
                        "checkedOn":  "2026-10-12",
                        "note":  null
                    },
+    "CPCCSP3003":  {
+                       "unit":  "CPCCSP3003",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "CPCCWHS2001",
+                                                 "title":  "Apply WHS requirements, policies and procedures in the construction industry"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/CPCCSP3003?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCSP3003/unitdetails",
+                       "checkedOn":  "2026-10-16",
+                       "note":  null
+                   },
     "CPCCSP3004":  {
                        "unit":  "CPCCSP3004",
                        "status":  "found",
@@ -608,6 +623,21 @@
                        "source":  "https://training.gov.au/api/training/SITHKOP012?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/SITHKOP012/unitdetails",
                        "checkedOn":  "2026-10-08",
+                       "note":  null
+                   },
+    "SITHKOP015":  {
+                       "unit":  "SITHKOP015",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHKOP010",
+                                                 "title":  "Plan and cost recipes"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHKOP015?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHKOP015/unitdetails",
+                       "checkedOn":  "2026-10-29",
                        "note":  null
                    },
     "SITHPAT016":  {

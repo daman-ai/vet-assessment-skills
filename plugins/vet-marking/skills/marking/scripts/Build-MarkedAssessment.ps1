@@ -308,7 +308,7 @@ function Add-MarginNote {
      xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
   <w:drawing>
     <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="$($Id + 100)"
-               behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+               behindDoc="0" locked="1" layoutInCell="0" allowOverlap="1">
       <wp:simplePos x="0" y="0"/>
       <wp:positionH relativeFrom="page"><wp:posOffset>$BoxXEmu</wp:posOffset></wp:positionH>
       <wp:positionV relativeFrom="paragraph"><wp:posOffset>$YOffsetEmu</wp:posOffset></wp:positionV>
@@ -345,7 +345,9 @@ function Add-MarginNote {
     # answer. There is no coordinate to aim at - Word places both shapes
     # relative to this paragraph - so the arrow is a fixed span across the gap
     # rather than a line to a measured point, and it reads the same way.
-    if ($ArrowXEmu -gt 0 -and $ArrowWEmu -gt 0) {
+    # Width is the test, not position: an offset measured from a table cell to
+    # the right of the pointer's start is legitimately negative.
+    if ($ArrowWEmu -gt 0) {
         $ay = $YOffsetEmu + [int](6.0 * $EMU_PT)
         $arrow = @"
 <w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -354,7 +356,7 @@ function Add-MarginNote {
      xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
   <w:drawing>
     <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="$($Id + 600)"
-               behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+               behindDoc="0" locked="1" layoutInCell="0" allowOverlap="1">
       <wp:simplePos x="0" y="0"/>
       <wp:positionH relativeFrom="page"><wp:posOffset>$ArrowXEmu</wp:posOffset></wp:positionH>
       <wp:positionV relativeFrom="paragraph"><wp:posOffset>$ay</wp:posOffset></wp:positionV>
@@ -387,6 +389,50 @@ function Add-MarginNote {
         $frag2.InnerXml = $arrow
         [void]$Paragraph.AppendChild($frag2)
     }
+}
+
+function Remove-PriorMarginNotes {
+    <#
+      ONLY THE LATEST ATTEMPT STAYS ON THE RIGHT (RTO ruling, 4 November 2026).
+
+      A stacked copy arrives carrying every earlier attempt's boxes and pointers,
+      and the new ones would land on exactly the same spot on top of them. They
+      are removed here. The record of those attempts is not: each attempt's
+      outcome lines stay in the response boxes on the left, and its feedback page
+      stays at the front.
+
+      The paper comes back too. Earlier builds widened the page again on every
+      attempt, so a fourth attempt reached 45 cm. No real right margin is 8 cm or
+      more, so each whole 8 cm in it is one earlier widening to take back. Only
+      runs on a copy that really carried notes, so a student's own unusual margin
+      is never touched.
+
+      Word may have re-saved the copy with the shape wrapped in
+      mc:AlternateContent, so the whole run holding the docPr goes, fallback and
+      all.
+    #>
+    param([Parameter(Mandatory)]$Doc, [Parameter(Mandatory)]$Ns, [int]$ExtraTwips)
+    $Ns.AddNamespace('wp', 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing')
+    $wNs = $Ns.LookupNamespace('w')
+    $marks = @($Doc.SelectNodes('//wp:docPr[starts-with(@name,"Assessor note ") or starts-with(@name,"Note pointer ")]', $Ns))
+    foreach ($mark in $marks) {
+        $run = $mark.SelectSingleNode('ancestor::w:r[1]', $Ns)
+        if ($run) { [void]$run.ParentNode.RemoveChild($run) }
+    }
+    if ($marks.Count -gt 0) {
+        foreach ($sect in $Doc.SelectNodes('//w:sectPr', $Ns)) {
+            $sz = $sect.SelectSingleNode('w:pgSz', $Ns)
+            $mar = $sect.SelectSingleNode('w:pgMar', $Ns)
+            if (-not $sz -or -not $mar) { continue }
+            $r = [int](Get-TwipValue $mar 'right')
+            $times = [int][Math]::Floor($r / [double]$ExtraTwips)
+            if ($times -lt 1) { continue }
+            $w = [int](Get-TwipValue $sz 'w')
+            $sz.SetAttribute('w', $wNs, [string]($w - $times * $ExtraTwips))
+            $mar.SetAttribute('right', $wNs, [string]($r - $times * $ExtraTwips))
+        }
+    }
+    $marks.Count
 }
 
 function Expand-PageForMargin {
@@ -2508,34 +2554,20 @@ foreach ($mc in @($L.markedCopies)) {
 
         $totalS = 0; $totalNys = 0; $totalQ = 0; $totalTasks = 0
 
-        # Margin geometry, measured from the document's OWN first section so a
-        # template with different paper or margins still lands the box just
-        # clear of the text column.
-        $marginId = 0; $marginItemUsed = @{}
-        $marginExtraTw = 4536          # 8 cm of new paper, all of it right margin
-        $__sz = $doc.SelectSingleNode('//w:sectPr/w:pgSz', $ns)
-        $__mar = $doc.SelectSingleNode('//w:sectPr/w:pgMar', $ns)
-        $__wns = $ns.LookupNamespace('w')
-        $__pgW = if ($__sz) { [int]$__sz.GetAttribute('w', $__wns) } else { 11906 }
-        $__left = if ($__mar) { [int]$__mar.GetAttribute('left', $__wns) } else { 1134 }
-        $__right = if ($__mar) { [int]$__mar.GetAttribute('right', $__wns) } else { 1134 }
-        $marginGapTw = 900                                        # room for the pointer
-        $marginBoxX = [int](($__pgW - $__right + $marginGapTw) * 635)
+        # Margin geometry comes from Get-MarginNoteLayout, per note, because it
+        # depends on that note's own section and table cell. See its own note.
         # The pointer reaches INTO the answer rather than stopping at the page
         # edge, so it lands on the response instead of gesturing at it from the
-        # margin. It crosses the response box border by this much; the outcome
-        # line it sits beside is short, so the right of that line is clear and
-        # the arrow does not cross the student's words.
-        # Placed from the PAGE edge. Anchoring to "rightMargin" instead was tried
-        # and is wrong: Word put the boxes inside the text column, one of them
-        # over the student's own table.
-        # 2.5 cm inside the text column. The outcome line the arrow sits beside
-        # is short, so the right of that line is clear and the head lands on
-        # empty page rather than across the student's words.
-        $marginArrowOverlapTw = 1400
-        $marginArrowX = [int](($__pgW - $__right - $marginArrowOverlapTw) * 635)
-        $marginArrowW = [int](($marginGapTw - 80 + $marginArrowOverlapTw) * 635)
-        $marginBoxW = [int](($marginExtraTw - $marginGapTw - 284) * 635)
+        # margin. Placed from the PAGE edge. Anchoring to "rightMargin" instead was
+        # tried and is wrong: Word put the boxes inside the text column, one of
+        # them over the student's own table.
+        $marginId = 0; $marginItemUsed = @{}
+        # Per copy, not per tool: every tool's leftover items hang off the same
+        # first paragraph, so restarting per tool laid them on top of each other.
+        $marginStackY = 0
+        $marginExtraTw = $script:MarginExtraTw
+        $docCompat = Get-DocxCompatMode $pkg
+        if (-not $NoMarginNotes) { [void](Remove-PriorMarginNotes -Doc $doc -Ns $ns -ExtraTwips $marginExtraTw) }
         $appendObs = @()          # records with no sheet to write into
         $sheetsWritten = 0
 
@@ -2731,10 +2763,11 @@ foreach ($mc in @($L.markedCopies)) {
                         }
                     }
                     $marginId++
+                    $noteAt = Get-MarginNoteLayout -Paragraph $line -Ns $ns -CompatMode $docCompat
                     Add-MarginNote -Doc $doc -Paragraph $line -Id $marginId -Label $label `
                         -IsNys (-not $isS) -Issue $issue -Action $action `
-                        -BoxXEmu $marginBoxX -BoxWEmu $marginBoxW `
-                        -ArrowXEmu $marginArrowX -ArrowWEmu $marginArrowW
+                        -BoxXEmu $noteAt.BoxXEmu -BoxWEmu $noteAt.BoxWEmu `
+                        -ArrowXEmu $noteAt.ArrowXEmu -ArrowWEmu $noteAt.ArrowWEmu
                 }
             }
 
@@ -2779,17 +2812,17 @@ foreach ($mc in @($L.markedCopies)) {
                         $anchorPara = $pp; break
                     }
                     if ($anchorPara) {
-                        $stackY = 0
+                        $noteAt = Get-MarginNoteLayout -Paragraph $anchorPara -Ns $ns -CompatMode $docCompat
                         foreach ($item in $practicalItems) {
                             $marginId++
                             Add-MarginNote -Doc $doc -Paragraph $anchorPara -Id $marginId `
                                 -Label "$($item.questionNo)" -IsNys $true `
                                 -Issue "$($item.issue)" -Action "$($item.action)" `
-                                -BoxXEmu $marginBoxX -BoxWEmu $marginBoxW -YOffsetEmu $stackY
+                                -BoxXEmu $noteAt.BoxXEmu -BoxWEmu $noteAt.BoxWEmu -YOffsetEmu $marginStackY
                             $lines2 = 2 +
                                 [Math]::Max(1, [int][Math]::Ceiling("$($item.issue)".Length / 34.0)) +
                                 [Math]::Max(1, [int][Math]::Ceiling("$($item.action)".Length / 34.0))
-                            $stackY += [int](($lines2 * 11.0 + 16.0) * 12700) + [int](0.25 * 360000)
+                            $marginStackY += [int](($lines2 * 11.0 + 16.0) * 12700) + [int](0.25 * 360000)
                         }
                     }
                 }

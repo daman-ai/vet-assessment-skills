@@ -331,7 +331,14 @@ Two details are load-bearing:
 
 - **`layoutInCell="0"`.** The anchor sits in a response table's cell. Without
   this Word confines the shape to that cell instead of letting it out into the
-  margin.
+  margin. **Word mode 15 ignores it for positioning:** the offset is measured from
+  the cell's left edge, not the page, so a box in a right-hand column slid right
+  by that column's position and could leave the paper. Mode 14 and below honour
+  the page edge. `Get-MarginNoteLayout` reads the mode from `settings.xml` and, in
+  mode 15, subtracts the cell's left edge worked out from the table grid. Measured
+  against Word's rendered output on 4 November 2026, within half a point on
+  straight, indented, centred, nested and autofit tables. A negative offset is
+  correct where the cell starts right of the pointer.
 - **`relativeFrom="page"`, not `"rightMargin"`.** Anchoring to the right margin
   looks like the better idea — Word would locate the text column's edge itself
   and no arithmetic would be needed. It was tried and it is wrong: Word placed
@@ -339,8 +346,9 @@ Two details are load-bearing:
 
 ### Geometry
 
-All measured from the document's own first section, so a template with different
-paper or margins still lands the box clear of the text:
+Measured per note from the section that note sits in, so a landscape section or
+one with different margins still lands the box clear of its own text. Every
+anchor carries `locked="1"`, which holds it to its paragraph:
 
 | | Twips | What it is |
 |---|---|---|
@@ -353,6 +361,23 @@ The pointer crosses into the answer rather than stopping at its edge, so it
 lands on the response instead of gesturing at it from the margin. The outcome
 line it sits beside is short, so the right of that line is clear page and the
 head falls there rather than across the student's words.
+
+### Only the latest attempt is on the right
+
+RTO ruling, 4 November 2026. A stacked copy's right side shows **this attempt
+only**; `Remove-PriorMarginNotes` takes the earlier boxes and pointers off before
+the new ones go on. Before this, each attempt added a set on exactly the same spot
+and widened the paper again, so a fourth attempt reached 45 cm and carried 52
+boxes piled on each other.
+
+The history is not lost, because the left side is the record: each attempt's
+outcome lines stay in the response boxes, prefixed with their attempt, and each
+attempt's feedback page stays at the front. The right side is what to act on now.
+
+The gate's `MarginNotesLocked` reads the anchors back and fails a copy with a note
+off the column, an unlocked anchor, leftover notes from an earlier attempt, or a
+page not widened exactly once. A copy built before this date fails it; rebuild it
+rather than exempting it.
 
 ### What it costs the gate
 

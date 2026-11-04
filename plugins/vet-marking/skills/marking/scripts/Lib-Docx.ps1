@@ -14,6 +14,11 @@ $script:W  = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 $script:BOX_EMPTY  = [char]0x2610   # U+2610 BALLOT BOX
 $script:BOX_TICKED = [char]0x2612   # U+2612 BALLOT BOX WITH X
 
+# Margin notes, in twips. See Get-MarginNoteLayout.
+$script:MarginExtraTw = 4536          # 8 cm of new paper, all of it right margin
+$script:MarginGapTw = 900             # room for the pointer
+$script:MarginArrowOverlapTw = 1400   # how far the pointer reaches into the text column
+
 # ---------------------------------------------------------------- package ---
 
 function Open-Docx {
@@ -1150,6 +1155,146 @@ function Get-NextCellInRow {
         }
     }
     $null
+}
+
+function Get-DocxCompatMode {
+    <#
+      The document's Word compatibility mode. No setting at all means Word treats
+      it as an old document, which behaves as mode 12 does.
+    #>
+    param($Package)
+    $path = Join-Path $Package.Work 'word\settings.xml'
+    if (-not (Test-Path -LiteralPath $path)) { return 12 }
+    $m = [regex]::Match((Get-Content -LiteralPath $path -Raw -Encoding UTF8),
+        '<w:compatSetting\b(?=[^>]*w:name="compatibilityMode")[^>]*w:val="(\d+)"')
+    if ($m.Success) { return [int]$m.Groups[1].Value }
+    12
+}
+
+function Get-TwipValue {
+    # Student files carry decimal widths ("2880.5") as well as whole numbers.
+    param($Node, [string]$Attribute = 'w', [double]$Default = 0)
+    if (-not $Node) { return $Default }
+    $raw = $Node.GetAttribute($Attribute, $script:W)
+    $v = 0.0
+    if ([double]::TryParse($raw, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$v)) { return $v }
+    $Default
+}
+
+function Get-CellLeftTwips {
+    <#
+      Where the left edge of a paragraph's table cell sits, in twips from the
+      page edge, read from the table's own grid. $null outside a table.
+
+      Measured against Word's rendered output on 4 Nov 2026: straight, indented,
+      negatively indented, centred, nested and autofit tables all land within
+      half a point. Cell padding does not count, except that a nested table
+      starts inside its parent cell's padding.
+    #>
+    param($Paragraph, $Ns, [double]$MarginLeft, [double]$TextWidth)
+    $cells = @($Paragraph.SelectNodes('ancestor::w:tc', $Ns))
+    if ($cells.Count -eq 0) { return $null }
+
+    $originX = $MarginLeft; $avail = $TextWidth; $cellLeft = $MarginLeft
+    foreach ($tc in $cells) {
+        $tbl = $tc.SelectSingleNode('ancestor::w:tbl[1]', $Ns)
+        $tr  = $tc.SelectSingleNode('ancestor::w:tr[1]', $Ns)
+        $grid = @($tbl.SelectNodes('w:tblGrid/w:gridCol', $Ns) | ForEach-Object { Get-TwipValue $_ })
+        $tableW = 0.0; foreach ($g in $grid) { $tableW += $g }
+
+        $indNode = $tbl.SelectSingleNode('w:tblPr/w:tblInd', $Ns)
+        $ind = 0.0
+        if ($indNode) {
+            $t = $indNode.GetAttribute('type', $script:W)
+            if (-not $t -or $t -eq 'dxa') { $ind = Get-TwipValue $indNode }
+        }
+        $tableLeft = $originX + $ind
+        $jcNode = $tbl.SelectSingleNode('w:tblPr/w:jc', $Ns)
+        $jc = if ($jcNode) { $jcNode.GetAttribute('val', $script:W) } else { '' }
+        if ($jc -eq 'center') { $tableLeft = $originX + ($avail - $tableW) / 2.0 }
+        elseif ($jc -eq 'right' -or $jc -eq 'end') { $tableLeft = $originX + $avail - $tableW }
+
+        # A floating table is placed by its own coordinates instead.
+        $float = $tbl.SelectSingleNode('w:tblPr/w:tblpPr', $Ns)
+        if ($float -and $float.HasAttribute('tblpX', $script:W)) {
+            $x = Get-TwipValue $float 'tblpX'
+            $tableLeft = if ($float.GetAttribute('horzAnchor', $script:W) -eq 'page') { $x } else { $originX + $x }
+        }
+
+        # Which grid column this cell starts on.
+        $col = [int](Get-TwipValue ($tr.SelectSingleNode('w:trPr/w:gridBefore', $Ns)) 'val')
+        $widthBefore = 0.0
+        foreach ($prev in @($tc.SelectNodes('preceding-sibling::w:tc', $Ns))) {
+            $col += [int](Get-TwipValue ($prev.SelectSingleNode('w:tcPr/w:gridSpan', $Ns)) 'val' 1)
+            $widthBefore += Get-TwipValue ($prev.SelectSingleNode('w:tcPr/w:tcW', $Ns))
+        }
+        $offset = $widthBefore
+        if ($grid.Count -gt 0) {
+            $offset = 0.0
+            for ($i = 0; $i -lt [Math]::Min($col, $grid.Count); $i++) { $offset += $grid[$i] }
+        }
+        $cellLeft = $tableLeft + $offset
+
+        # Only used if a table is nested inside this cell.
+        $pad = $tc.SelectSingleNode('w:tcPr/w:tcMar/w:left | w:tcPr/w:tcMar/w:start', $Ns)
+        if (-not $pad) { $pad = $tbl.SelectSingleNode('w:tblPr/w:tblCellMar/w:left | w:tblPr/w:tblCellMar/w:start', $Ns) }
+        $originX = $cellLeft + (Get-TwipValue $pad 'w' 108)
+        $avail = Get-TwipValue ($tc.SelectSingleNode('w:tcPr/w:tcW', $Ns)) 'w' $avail
+    }
+    $cellLeft
+}
+
+function Get-MarginNoteLayout {
+    <#
+      Where a margin note and its pointer go for the paragraph they hang off, in
+      EMU, as the values to write into positionH. The builder and the gate both
+      use this, so they cannot disagree about what "in place" means.
+
+      TWO THINGS MADE THE NOTES DRIFT.
+
+      1. Word 2013 and later (compatibility mode 15) ignore layoutInCell="0" and
+         relativeFrom="page" for a shape anchored in a table cell: the offset is
+         measured from the CELL's left edge. A box in a right-hand column slid
+         right by that column's position, some of them off the paper. So in mode
+         15 the cell's left edge is subtracted here. A document in mode 14 or
+         below honours the page edge and takes no correction.
+
+      2. The column was worked out once, from the first section. A landscape
+         section or one with different margins then had its notes over the text
+         or stranded far out. Each note now reads its own section.
+
+      pgW - right is the text column's right edge whether or not the page has
+      been widened yet, since widening grows both by the same amount.
+    #>
+    param([Parameter(Mandatory)]$Paragraph, [Parameter(Mandatory)]$Ns, [Parameter(Mandatory)][int]$CompatMode)
+
+    $top = $Paragraph
+    while ($top.ParentNode -and $top.ParentNode.LocalName -ne 'body') { $top = $top.ParentNode }
+    $sect = $top.SelectSingleNode('self::w:p/w:pPr/w:sectPr', $Ns)
+    if (-not $sect) { $sect = $top.SelectSingleNode('following-sibling::w:p[w:pPr/w:sectPr][1]/w:pPr/w:sectPr', $Ns) }
+    if (-not $sect) { $sect = $top.SelectSingleNode('following-sibling::w:sectPr', $Ns) }
+
+    $pgW = 11906.0; $left = 1134.0; $right = 1134.0
+    if ($sect) {
+        $pgW   = Get-TwipValue ($sect.SelectSingleNode('w:pgSz', $Ns)) 'w' $pgW
+        $mar   = $sect.SelectSingleNode('w:pgMar', $Ns)
+        $left  = Get-TwipValue $mar 'left' $left
+        $right = Get-TwipValue $mar 'right' $right
+    }
+    $textRight = $pgW - $right
+
+    $shift = 0.0
+    if ($CompatMode -ge 15) {
+        $cellLeft = Get-CellLeftTwips -Paragraph $Paragraph -Ns $Ns -MarginLeft $left -TextWidth ($textRight - $left)
+        if ($null -ne $cellLeft) { $shift = $cellLeft }
+    }
+
+    [pscustomobject]@{
+        BoxXEmu   = [int][Math]::Round(($textRight + $script:MarginGapTw - $shift) * 635)
+        BoxWEmu   = [int](($script:MarginExtraTw - $script:MarginGapTw - 284) * 635)
+        ArrowXEmu = [int][Math]::Round(($textRight - $script:MarginArrowOverlapTw - $shift) * 635)
+        ArrowWEmu = [int](($script:MarginGapTw - 80 + $script:MarginArrowOverlapTw) * 635)
+    }
 }
 
 function Get-BodyParagraphs {

@@ -270,7 +270,14 @@ Four things about how it is done are not negotiable.
   with that answer wherever the answer lands. Nothing queries a coordinate and
   nothing is rendered, which is why a copy builds in about five seconds.
   `layoutInCell="0"` is what lets a box anchored in a response table's cell out
-  into the margin.
+  into the margin. In Word mode 15 the offset is measured from the cell instead,
+  so `Get-MarginNoteLayout` subtracts the cell's left edge; never write a page
+  offset by hand.
+- **ONLY THE LATEST ATTEMPT IS ON THE RIGHT.** At each resubmission the earlier
+  attempts' boxes and pointers come off and the page returns to one 8 cm widening.
+  The left side is untouched: every attempt's outcome lines stay in the response
+  boxes and every feedback page stays at the front. The gate's `MarginNotesLocked`
+  blocks a copy where this does not hold.
 - **BLUE FOR A FAIL, NOT RED.** The page already carries the red and green of
   the outcome lines and the instrument's own headings, so a red panel competes
   with what is under it and a green one reads as a pass at a glance. Blue

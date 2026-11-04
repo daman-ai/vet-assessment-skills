@@ -817,6 +817,59 @@ foreach ($name in $markedExpected.Keys) {
 Add-Check 'ResubmissionStacked' ($stackProbs.Count -eq 0) `
     $(if ($stackProbs.Count) { ($stackProbs | Select-Object -First 5) -join ' · ' } else { 'every marked copy carries one feedback page per attempt, newest first' })
 
+# ---- margin notes: locked, in the column, latest attempt only ------------------
+# Reads the file's own anchors against the same layout the builder uses. Added 4
+# November 2026 after notes were found drifting off the column in Word mode 15
+# and piling up, one set per attempt, on pages widened again each time. A copy
+# built before then fails here and is fixed by rebuilding it.
+$noteProbs = @(); $noteTotal = 0; $noteCopies = 0
+foreach ($name in $markedExpected.Keys) {
+    $path = Join-Path $dirFull $name
+    if (-not (Test-Path -LiteralPath $path)) { continue }
+    $mc = $markedExpected[$name].copy
+    $pkg = Open-Docx -Path $path
+    try {
+        $ns = $pkg.Ns
+        $ns.AddNamespace('wp', 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing')
+        $anchors = @($pkg.Xml.SelectNodes('//wp:anchor[wp:docPr[starts-with(@name,"Assessor note ") or starts-with(@name,"Note pointer ")]]', $ns))
+        $notes = @($anchors | Where-Object { $_.SelectSingleNode('wp:docPr', $ns).GetAttribute('name') -like 'Assessor note *' })
+        if ($notes.Count -eq 0) { continue }   # built with -NoMarginNotes, or nothing judged
+        $noteCopies++; $noteTotal += $notes.Count
+
+        $compat = Get-DocxCompatMode $pkg
+        $wrong = 0; $unlocked = 0
+        foreach ($a in $anchors) {
+            if ($a.GetAttribute('locked') -ne '1') { $unlocked++ }
+            $layout = Get-MarginNoteLayout -Paragraph ($a.SelectSingleNode('ancestor::w:p[1]', $ns)) -Ns $ns -CompatMode $compat
+            $isNote = $a.SelectSingleNode('wp:docPr', $ns).GetAttribute('name') -like 'Assessor note *'
+            $want = if ($isNote) { $layout.BoxXEmu } else { $layout.ArrowXEmu }
+            $got = [int]$a.SelectSingleNode('wp:positionH/wp:posOffset', $ns).InnerText
+            if ([Math]::Abs($got - $want) -gt 635) { $wrong++ }
+        }
+        if ($wrong)    { $noteProbs += "${name}: $wrong note(s) or pointer(s) off the column" }
+        if ($unlocked) { $noteProbs += "${name}: $unlocked note(s) or pointer(s) not locked" }
+
+        $ids = @($notes | ForEach-Object { $_.SelectSingleNode('wp:docPr', $ns).GetAttribute('name') })
+        if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { $noteProbs += "${name}: an earlier attempt's notes are still on the page" }
+        $student = @($L.students | Where-Object { $_.studentId -eq $mc.studentId })[0]
+        $allowed = 0
+        foreach ($tid in @($mc.toolIds)) {
+            $r = @($student.results | Where-Object { $_.toolId -eq $tid })[0]
+            if ($r) { $allowed += @($r.questions).Count + @($r.items).Count }
+        }
+        if ($notes.Count -gt $allowed) { $noteProbs += "${name}: $($notes.Count) notes where this attempt can account for $allowed at most; earlier attempts' notes were not removed" }
+
+        foreach ($sect in $pkg.Xml.SelectNodes('//w:sectPr', $ns)) {
+            $sectMar = $sect.SelectSingleNode('w:pgMar', $ns)
+            if (-not $sectMar) { continue }
+            $widened = [int][Math]::Floor((Get-TwipValue $sectMar 'right') / [double]$script:MarginExtraTw)
+            if ($widened -ne 1) { $noteProbs += "${name}: a section's page is widened $widened time(s), not once"; break }
+        }
+    } finally { Close-Docx $pkg }
+}
+Add-Check 'MarginNotesLocked' ($noteProbs.Count -eq 0) `
+    $(if ($noteProbs.Count) { ($noteProbs | Select-Object -First 5) -join ' · ' } else { "$noteTotal note(s) across $noteCopies copies: locked, on the column, this attempt only, page widened once" })
+
 # --------------------------------------------- 11. template parts untouched --
 
 $partProbs = @()
@@ -1205,6 +1258,43 @@ if ($M) {
                 }
                 $hereCell = Get-ParagraphCell $paras[$i]
                 $prevCell = Get-ParagraphCell $prev
+                # THE BUILDER'S OWN OBSERVATION BLOCK IS NOT A STRAY VERDICT (14 Oct 2026).
+                # A stacked copy whose checklist is not in the file (observationSheet
+                # inSubmission:false) gets "Attempt N: <tool name>", the observation
+                # bullets, then the outcome line, all in body text by design. Once v2.13
+                # moved task comments into their boxes, CPCCSP3001 copies crossed the 60%
+                # boxed threshold and this block was named as an escaped verdict.
+                if ($null -eq $hereCell -and $null -eq $prevCell) {
+                    $b = $p
+                    while ($b -gt 0 -and (Get-RunText $paras[$b] $pkg.Ns).Trim().StartsWith([string][char]0x2022)) { $b-- }
+                    $blockHead = (Get-RunText $paras[$b] $pkg.Ns).Trim()
+                    if ($b -lt $p -and @($L.tools | Where-Object { $blockHead -eq ($spPfx + $_.name) -or $blockHead -eq $_.name }).Count) { continue }
+                    # ...nor is the observation record written under the sheet's own
+                    # notes line (16 Oct 2026). A column sheet whose notesAnchor is body
+                    # text - ACI CPCCOM1012's 'Authenticity Questions' - gets the bullets
+                    # and the outcome line there by design, and MarkedCopyObservationSheet
+                    # already proves the block lies between the sheet's anchors. Exempt
+                    # only a bullet block headed by a notesAnchor this ledger names.
+                    $notesHeads = @($L.students | ForEach-Object { @($_.results) } | Where-Object { $_.observationSheet -and $_.observationSheet.notesAnchor } |
+                                    ForEach-Object { ("$($_.observationSheet.notesAnchor)" -replace '\s+', ' ').Trim() })
+                    if ($b -lt $p -and $notesHeads -contains (($blockHead -replace '\s+', ' ').Trim())) { continue }
+                }
+                # THE BUILDER'S OWN TASK BLOCK IS NOT A STRAY VERDICT EITHER (15 Oct 2026).
+                # A task with placeAfterTable gets "<prefix>ASSESSOR COMMENT — <ref>", its
+                # comment paragraphs, then the outcome line, at body level after the
+                # activity's last table, by design. On a stacked CPCWHS1001 copy the 14
+                # boxed question verdicts pushed the file past the 60% threshold and all
+                # four attempt-3 task verdicts were named as escaped. Exempt only a block
+                # whose heading names a task this ledger actually judges, a few lines up.
+                if ($null -eq $hereCell -and $null -eq $prevCell) {
+                    $taskHeads = @($L.students | ForEach-Object { @($_.results) } | ForEach-Object { @($_.tasks) } |
+                                   Where-Object { $_ -and $_.ref } | ForEach-Object { "$($spPfx)$($M.taskCommentHeading) $([char]0x2014) $($_.ref)" })
+                    $isTaskBlock = $false
+                    for ($b = $p; $b -ge 0 -and $b -ge ($p - 6); $b--) {
+                        if ($taskHeads -contains (Get-RunText $paras[$b] $pkg.Ns).Trim()) { $isTaskBlock = $true; break }
+                    }
+                    if ($isTaskBlock) { continue }
+                }
                 if ($null -eq $hereCell -and $null -eq $prevCell) {
                     # A LOOSE LINE IS RECORDED, NOT WAVED THROUGH. It is only
                     # legitimate where the submission has no response box; where
@@ -2078,6 +2168,28 @@ foreach ($name in $markedExpected.Keys) {
             if ($t -notmatch '(Assessor decision for |Task\s+\d+\s+result\s*:)') { continue }
             $marked = ([regex]::Matches($t, "[$MARK_T$MARK_C]")).Count
             $empty  = ([regex]::Matches($t, '[□☐]')).Count
+            # A HEADING OVER A TICK TABLE. ACI CPCCSP3003 prints 'Task 1 result:' as a bare
+            # heading and puts the decision in the 'Outcome | Tick' table beneath it, with an
+            # empty Tick cell per row. There the table must carry exactly one tick (16 Oct 2026).
+            if ($marked -eq 0 -and $empty -eq 0) {
+                $nx = $p.NextSibling
+                while ($nx -and $nx.LocalName -eq 'p' -and -not (Get-RunText $nx $pkg.Ns).Trim()) { $nx = $nx.NextSibling }
+                if ($nx -and $nx.LocalName -eq 'tbl') {
+                    $rowsT = @($nx.SelectNodes('w:tr', $pkg.Ns))
+                    $headT = if ($rowsT.Count) { (Get-RunText $rowsT[0] $pkg.Ns) } else { '' }
+                    if ($headT -match '^\s*Outcome\s*Tick\s*$') {
+                        $ticks = 0; $other = 0
+                        for ($ri = 1; $ri -lt $rowsT.Count; $ri++) {
+                            $cT = @($rowsT[$ri].SelectNodes('w:tc', $pkg.Ns))
+                            if ($cT.Count -lt 2) { continue }
+                            $v = (Get-RunText $cT[1] $pkg.Ns).Trim()
+                            if ($v -match "^[$MARK_T$MARK_C✓✔]$") { $ticks++ } elseif ($v) { $other++ }
+                        }
+                        if ($ticks -ne 1 -or $other -ne 0) { $decProbs += "${name}: the tick table under '$t' carries $ticks tick(s) and $other other mark(s)" }
+                        continue
+                    }
+                }
+            }
             if ($marked -ne 1 -or $empty -ne 1) {
                 $decProbs += "${name}: a task decision line carries $marked marked and $empty empty box(es)"
             }
