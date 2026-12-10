@@ -1,0 +1,309 @@
+{
+    "id":  "aci-culinary",
+    "college":  "ACI Culinary",
+    "aliases":  [
+                    "Adelaide Culinary Institute",
+                    "culinary"
+                ],
+    "tradingName":  "Adelaide Culinary Institute",
+    "website":  "www.culinaryadelaide.sa.edu.au",
+    "siteRoot":  "https://culinaryadelaide.sa.edu.au",
+    "template":  "ACI-Culinary-LOO-template.docx",
+    "photoUrl":  "https://culinaryadelaide.sa.edu.au/wp-content/uploads/2026/10/{photo}.jpg",
+    "taglinePattern":  "^Committed to Excellence",
+    "courses":  [
+                    {
+                        "code":  "SIT20421",
+                        "title":  "Certificate II in Cookery",
+                        "cricos":  "109929A",
+                        "photo":  "aci-rung-cert2-knife-skills",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  6000,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  450
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  1050
+                                                                           },
+                                                                           {
+                                                                               "item":  "Uniform",
+                                                                               "amount":  500
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  6000,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  450
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  450
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  500
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "SIT30821",
+                        "title":  "Certificate III in Commercial Cookery",
+                        "cricos":  "109918D",
+                        "photo":  "aci-rung-cert3-plated-main",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  10200,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  2500
+                                                                           },
+                                                                           {
+                                                                               "item":  "Uniform and toolkit",
+                                                                               "amount":  500
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  12000,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  800
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  900
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform and toolkit",
+                                                                            "amount":  500
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "SIT40521",
+                        "title":  "Certificate IV in Kitchen Management",
+                        "cricos":  "109618E",
+                        "photo":  "aci-rung-cert4-buffet-service",
+                        "advancedStandingFrom":  "SIT30821",
+                        "weeksWithStanding":  30,
+                        "instalments":  5,
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  5700,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  1000
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  5400,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  400
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  400
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform and toolkit",
+                                                                            "amount":  500
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "SIT50422",
+                        "title":  "Diploma of Hospitality Management",
+                        "cricos":  "113200H",
+                        "photo":  "aci-dish-01",
+                        "advancedStandingFrom":  "SIT40521",
+                        "weeksWithStanding":  30,
+                        "instalments":  5,
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  5700,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  1000
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  5400,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  400
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  400
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "SITSS00069",
+                        "title":  "Food Safety Supervision Skill Set",
+                        "cricos":  null,
+                        "domestic":  true,
+                        "photo":  "aci-why-1-thermometer",
+                        "url":  "https://culinaryadelaide.sa.edu.au/short-courses/",
+                        "units":  [
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices"
+                                      }
+                                  ],
+                        "outcome":  "Statement of Attainment",
+                        "standard":  {
+                                         "fee":  250,
+                                         "duration":  "2 days, face to face, on Fridays",
+                                         "trainingDay":  "Friday",
+                                         "location":  "Level 10 West, 50 Grenfell Street, Adelaide SA 5000",
+                                         "payment":  "In full before the course starts",
+                                         "assessment":  "You complete your assessment in the LMS. Your trainer assesses your coursework, gives you feedback, and issues your Statement of Attainment once you achieve competency.",
+                                         "bring":  [
+                                                       "Photo ID",
+                                                       "Your USI",
+                                                       "A pen and notepad",
+                                                       "A fully charged laptop"
+                                                   ],
+                                         "setBy":  "user, 29 Oct 2026: fee $250 (replaces $150), 2 Friday training days, assessment in the LMS",
+                                         "attendance":  "Attend both training days and complete your assessment in the LMS by the due date your trainer gives you, so your coursework can be assessed.",
+                                         "conduct":  "Follow the Student Code of Conduct and the kitchen safety and hygiene rules your trainer gives you."
+                                     }
+                    }
+                ],
+    "photoRule":  "Food only, no people (user, 28 Oct 2026). Centre-cropped to 4:3 landscape, 1200 x 900.",
+    "theme":  "Light orange, from culinaryadelaide.sa.edu.au (user, 28 Oct 2026: orange not blue, then lighter not bold): bands #F9A85F with dark brown #3D2314 text, rows #FFF3E6, rules #F6D3B6, headings and labels dark rust #8A3A14, Training Product highlight #F38B5E, sign boxes pale yellow #FFF4CC. QR codes print in the dark label colour so they scan.",
+    "derive":  {
+                   "from":  "ACI-Construction-LOO-template.docx",
+                   "logo":  "logos/aci-culinary.png",
+                   "docName":  "Culinary Letter of offer and written agreement",
+                   "replace":  [
+                                   [
+                                       "Bush Tukka Pty Ltd T/A Adelaide Culinary Institute, Adelaide Construction Institute",
+                                       "Bush Tukka Pty Ltd T/A Adelaide Culinary Institute"
+                                   ],
+                                   [
+                                       "Adelaide Construction Institute",
+                                       "Adelaide Culinary Institute"
+                                   ],
+                                   [
+                                       "constructionadelaide.sa.edu.au",
+                                       "culinaryadelaide.sa.edu.au"
+                                   ],
+                                   [
+                                       "Unit 1A, 555 Churchill Road, Kilburn SA 5084",
+                                       "78 Currie Street, Adelaide SA 5000"
+                                   ],
+                                   [
+                                       "Practical Training Site",
+                                       "Training Kitchen"
+                                   ],
+                                   [
+                                       "Train. Build. Succeed | Committed to Excellence",
+                                       "Committed to Excellence"
+                                   ]
+                               ],
+                   "colours":  {
+                                   "#1F4E79":  "#F9A85F",
+                                   "#DEEAF1":  "#FFF3E6",
+                                   "#DAE9F7":  "#FFF3E6",
+                                   "#2E75B6":  "#F9A85F",
+                                   "#B4C7DC":  "#F6D3B6",
+                                   "#E07B1A":  "#F38B5E",
+                                   "#FEF3E2":  "#FFF4CC"
+                               },
+                   "fontColours":  {
+                                       "#1F4E79":  "#8A3A14",
+                                       "#1C3557":  "#8A3A14",
+                                       "#2E6096":  "#8A3A14",
+                                       "#FFFFFF":  "#3D2314"
+                                   }
+               },
+    "advancedStandingRule":  "SIT40521 and SIT50422 are offered with advanced standing (user, 28 Oct 2026): SIT40521 after SIT30821, SIT50422 after SIT40521, with credit for the shared units, which is why each runs 30 weeks. The earlier course must come first in the same package or be recorded as completed (courses[].advancedStanding.evidence).",
+    "promotion":  {
+                      "name":  "BT 2026 promotional price list",
+                      "validTo":  "30/12/2026",
+                      "source":  "BT 2026 course Pricelist.xlsx (user, 30 Oct 2026)",
+                      "note":  "Default for letters issued on or before validTo; the user is still asked whether a further negotiated price applies."
+                  }
+}

@@ -1,0 +1,1327 @@
+{
+    "id":  "mvc",
+    "college":  "MVC",
+    "aliases":  [
+                    "Meridian Vocational College",
+                    "Golden Wattle Group Pty Ltd T/A Meridian Vocational College",
+                    "mvc.edu.au",
+                    "MVC"
+                ],
+    "layout":  "mvc",
+    "legalName":  "Golden Wattle Group Pty Ltd",
+    "tradingName":  "Meridian Vocational College",
+    "entity":  "Golden Wattle Group Pty Ltd T/A Meridian Vocational College",
+    "abn":  "19 611 267 166",
+    "rto":  "45039",
+    "cricos":  "03551M",
+    "website":  "www.mvc.edu.au",
+    "siteRoot":  "https://mvc.edu.au",
+    "template":  "MVC-LOO-template.docx",
+    "mainCampus":  "Level 2 West, 50 Grenfell Street, Adelaide SA 5000",
+    "kitchenCampus":  "78 Currie Street, Adelaide SA 5000",
+    "phone":  "0432 421 482",
+    "officePhone":  "08 7080 5055",
+    "admissionsEmail":  "admissions@mvc.edu.au",
+    "infoEmail":  "info@mvc.edu.au",
+    "signatory":  "Daman Rana",
+    "signatoryTitle":  "CEO",
+    "bank":  {
+                 "accountName":  "Golden Wattle Group Pty Ltd T/A Meridian Vocational College",
+                 "bsb":  "065-000",
+                 "account":  "1217 7226",
+                 "bank":  "Commonwealth Bank",
+                 "branch":  "96 King William Street, Adelaide SA 5000",
+                 "swift":  "CTBAAU2S500"
+             },
+    "offerValidDays":  14,
+    "orientationTime":  "9:30 AM",
+    "minimumAge":  18,
+    "initialPayment":  {
+                           "tuition":  1250,
+                           "materials":  0
+                       },
+    "setBy":  "user, 29 Oct 2026: MVC layout, own MVC-CMS register; materials itemised (cookery Cert III $3,000, others $2,000), initial $1,500 = $250 + $1,250 tuition, ACI instalment rule, ESOS 2024 refund terms, bank transfer and cash only",
+    "courses":  [
+                    {
+                        "code":  "SIT30821",
+                        "title":  "Certificate III in Commercial Cookery",
+                        "cricos":  "109854D",
+                        "aqfLevel":  "Level 3",
+                        "durationWeeks":  52,
+                        "durationText":  "52 weeks including 4 weeks term break",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "48 service periods in a work placement arranged by MVC (unpaid, part of the course)",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Practicals/Observation, Written reports/reflection, Industry placement, Assessment activity projects",
+                        "description":  "This qualification reflects the role of cooks who use a wide range of well-developed cookery skills and sound knowledge of kitchen operations to prepare food and menu items. Using discretion and judgement, they work with some independence and under limited supervision using plans, policies and procedures to guide work activities. Completion of this qualification contributes to recognition as a trade cook.",
+                        "url":  "https://mvc.edu.au/course/sit30821-certificate-iii-in-commercial-cookery/",
+                        "units":  [
+                                      {
+                                          "code":  "SITXWHS005",
+                                          "title":  "Participate in safe work practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM007",
+                                          "title":  "Coach others in job skills",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP010",
+                                          "title":  "Plan and cost recipes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP009",
+                                          "title":  "Clean kitchen premises and equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC031",
+                                          "title":  "Prepare vegetarian and vegan dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC028",
+                                          "title":  "Prepare appetisers and salads",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC029",
+                                          "title":  "Prepare stocks, sauces and soups",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC030",
+                                          "title":  "Prepare vegetable, fruit, eggs and farinaceous dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC035",
+                                          "title":  "Prepare poultry dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC036",
+                                          "title":  "Prepare meat dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC037",
+                                          "title":  "Prepare seafood dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC041",
+                                          "title":  "Produce cakes, pastries and breads",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC043",
+                                          "title":  "Work effectively as a cook",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS006",
+                                          "title":  "Identify hazards, assess and control safety risks",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV007",
+                                          "title":  "Purchase goods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC038",
+                                          "title":  "Produce and serve food for buffets",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC032",
+                                          "title":  "Produce cook-chill and cook-freeze foods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC044",
+                                          "title":  "Prepare specialised food items",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  18000,
+                        "fees":  {
+                                     "tuition":  14750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Chef uniform (jacket, pants, cap, neck scarf, apron)",
+                                                           "amount":  130
+                                                       },
+                                                       {
+                                                           "item":  "Chef tool kit (knives, steel, peeler, knife wrap)",
+                                                           "amount":  260
+                                                       },
+                                                       {
+                                                           "item":  "Printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources",
+                                                           "amount":  1860
+                                                       }
+                                                   ]
+                                 }
+                    },
+                    {
+                        "code":  "SIT31021",
+                        "title":  "Certificate III in Patisserie",
+                        "cricos":  "109743M",
+                        "aqfLevel":  "Level 3",
+                        "durationWeeks":  58,
+                        "durationText":  "58 weeks including 6 weeks term break",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "48 service periods (360 hours) in a work placement arranged by MVC (unpaid, part of the course)",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Practicals/Observation, Written reports/reflection, Portfolio of work/simulation, Comprehensive projects",
+                        "description":  "This qualification reflects the role of pastry chefs who use a wide range of well-developed patisserie skills and sound knowledge of kitchen operations to produce patisserie products. Using discretion and judgement, they work with some independence and under limited supervision using plans, policies and procedures to guide work activities. This qualification provides a pathway to work in various organisations where patisserie products are prepared and served, including patisseries, restaurants, hotels, catering operations, clubs, pubs, cafés and coffee shops.",
+                        "url":  "https://mvc.edu.au/course/sit31021-certificate-iii-in-patisserie/",
+                        "units":  [
+                                      {
+                                          "code":  "SITXWHS005",
+                                          "title":  "Participate in safe work practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM007",
+                                          "title":  "Coach others in job skills",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP009",
+                                          "title":  "Clean kitchen premises and equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT011",
+                                          "title":  "Produce cakes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT012",
+                                          "title":  "Produce specialised cakes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT013",
+                                          "title":  "Produce pastries",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT014",
+                                          "title":  "Produce yeast-based bakery products",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT015",
+                                          "title":  "Produce petits fours",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC034",
+                                          "title":  "Work effectively in a commercial kitchen",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS006",
+                                          "title":  "Identify hazards, assess and control safety risks",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHKOP010",
+                                          "title":  "Plan and cost recipes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV007",
+                                          "title":  "Purchase goods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC038",
+                                          "title":  "Produce and serve food for buffets",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHPAT017",
+                                          "title":  "Prepare and model marzipan",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  19000,
+                        "fees":  {
+                                     "tuition":  15750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Chef uniform (jacket, pants, cap, neck scarf, apron)",
+                                                           "amount":  130
+                                                       },
+                                                       {
+                                                           "item":  "Chef tool kit (knives, steel, peeler, knife wrap)",
+                                                           "amount":  260
+                                                       },
+                                                       {
+                                                           "item":  "Printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources",
+                                                           "amount":  1860
+                                                       }
+                                                   ]
+                                 }
+                    },
+                    {
+                        "code":  "SIT40521",
+                        "title":  "Certificate IV in Kitchen Management",
+                        "cricos":  "109518J",
+                        "aqfLevel":  "Level 4",
+                        "durationWeeks":  30,
+                        "durationText":  "30 weeks including 2 weeks term break",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Practicals/Observation, Written reports/reflection, Assessment activity projects",
+                        "description":  "This qualification reflects the role of chefs and cooks who have a supervisory or team leading role in the kitchen. They operate independently or with limited guidance from others and use discretion to solve non-routine problems. This qualification provides a pathway to work in organisations such as restaurants, hotels, clubs, pubs, cafes and coffee shops, or to run a small business in these sectors.",
+                        "url":  "https://mvc.edu.au/course/sit40521-certificate-iv-in-kitchen-management/",
+                        "units":  [
+                                      {
+                                          "code":  "SITXHRM009",
+                                          "title":  "Lead and manage people",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCOM010",
+                                          "title":  "Manage conflict",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS007",
+                                          "title":  "Implement and monitor work health and safety practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN009",
+                                          "title":  "Manage finances within a budget",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT004",
+                                          "title":  "Monitor work operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM008",
+                                          "title":  "Roster staff",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP010",
+                                          "title":  "Plan and cost recipes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC031",
+                                          "title":  "Prepare vegetarian and vegan dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC028",
+                                          "title":  "Prepare appetisers and salads",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC029",
+                                          "title":  "Prepare stocks, sauces and soups",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC030",
+                                          "title":  "Prepare vegetable, fruit, eggs and farinaceous dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC035",
+                                          "title":  "Prepare poultry dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC036",
+                                          "title":  "Prepare meat dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC037",
+                                          "title":  "Prepare seafood dishes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC041",
+                                          "title":  "Produce cakes, pastries and breads",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC043",
+                                          "title":  "Work effectively as a cook",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA008",
+                                          "title":  "Develop and implement a food safety program",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP012",
+                                          "title":  "Develop recipes for special dietary requirements",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP013",
+                                          "title":  "Plan cooking operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP015",
+                                          "title":  "Design and cost menus",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBTWK501",
+                                          "title":  "Lead diversity and inclusion",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXWHS006",
+                                          "title":  "Identify hazards, assess and control safety risks",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV007",
+                                          "title":  "Purchase goods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC038",
+                                          "title":  "Produce and serve food for buffets",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC032",
+                                          "title":  "Produce cook-chill and cook-freeze foods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC044",
+                                          "title":  "Prepare specialised food items",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  12000,
+                        "fees":  {
+                                     "tuition":  9750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 },
+                        "advancedStandingFrom":  "SIT30821",
+                        "weeksWithStanding":  30,
+                        "instalments":  5
+                    },
+                    {
+                        "code":  "SIT40721",
+                        "title":  "Certificate IV in Patisserie",
+                        "cricos":  "109475D",
+                        "aqfLevel":  "Level 4",
+                        "durationWeeks":  35,
+                        "durationText":  "35 weeks including 2 weeks term break (Advanced standing)",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Practicals/Observation, Written reports/reflection, Portfolio of work/simulation, Comprehensive projects",
+                        "description":  "This qualification reflects the role of pastry chefs who have a supervisory or team leading role in the kitchen. They operate independently or with limited guidance from others and use discretion to solve non-routine problems. This qualification provides a pathway to work in various organisations where patisserie products are prepared and served, including patisseries, restaurants, hotels, catering operations, clubs, pubs, cafés, and coffee shops.",
+                        "url":  "https://mvc.edu.au/course/sit40721-certificate-iv-in-patisserie/",
+                        "units":  [
+                                      {
+                                          "code":  "BSBTWK501",
+                                          "title":  "Lead diversity and inclusion",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM009",
+                                          "title":  "Lead and manage people",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCOM010",
+                                          "title":  "Manage conflict",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS007",
+                                          "title":  "Implement and monitor work health and safety practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN009",
+                                          "title":  "Manage finances within a budget",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT004",
+                                          "title":  "Monitor work operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM008",
+                                          "title":  "Roster staff",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP013",
+                                          "title":  "Plan cooking operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM007",
+                                          "title":  "Coach others in job skills",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT011",
+                                          "title":  "Produce cakes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT012",
+                                          "title":  "Produce specialised cakes",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT013",
+                                          "title":  "Produce pastries",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT014",
+                                          "title":  "Produce yeast-based bakery products",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT015",
+                                          "title":  "Produce petits fours",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT017",
+                                          "title":  "Prepare and model marzipan",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHCCC034",
+                                          "title":  "Work effectively in a commercial kitchen",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT018",
+                                          "title":  "Produce chocolate confectionery",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT019",
+                                          "title":  "Model sugar-based decorations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHPAT020",
+                                          "title":  "Design and produce sweet showpieces",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITHKOP010",
+                                          "title":  "Plan and cost recipes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV007",
+                                          "title":  "Purchase goods",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXWHS006",
+                                          "title":  "Identify hazards, assess and control safety risks",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXFSA008",
+                                          "title":  "Develop and implement a food safety program",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHKOP012",
+                                          "title":  "Develop recipes for special dietary requirements",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC038",
+                                          "title":  "Produce and serve food for buffets",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  12000,
+                        "fees":  {
+                                     "tuition":  9750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 },
+                        "advancedStandingFrom":  "SIT31021",
+                        "weeksWithStanding":  35,
+                        "instalments":  5
+                    },
+                    {
+                        "code":  "SIT50422",
+                        "title":  "Diploma of Hospitality Management",
+                        "cricos":  "110237H",
+                        "aqfLevel":  "Level 5",
+                        "durationWeeks":  30,
+                        "durationText":  "30 weeks including 2 weeks of term break (Advanced standing)",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None stated on page (Course Guide: \"Not applicable\")",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Presentations/Observation, Written reports/reflection, Portfolio of work/simulation, Comprehensive projects",
+                        "description":  "This qualification reflects the role of highly skilled senior operators who use a broad range of hospitality skills combined with managerial skills and sound knowledge of industry to coordinate hospitality operations. They operate independently, have responsibility for others and make a range of operational business decisions. This qualification provides a pathway to work in any hospitality industry sector as a departmental or small business manager.",
+                        "url":  "https://mvc.edu.au/course/sit50422-diploma-of-hospitality-management/",
+                        "units":  [
+                                      {
+                                          "code":  "SITXFIN010",
+                                          "title":  "Prepare and monitor budgets",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCCS016",
+                                          "title":  "Develop and manage quality customer service practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXGLC002",
+                                          "title":  "Identify and manage legal risks and comply with law",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT005",
+                                          "title":  "Establish and conduct business relationships",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCCS015",
+                                          "title":  "Enhance customer service experiences",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCOM010",
+                                          "title":  "Manage conflict",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN009",
+                                          "title":  "Manage finances within a budget",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM008",
+                                          "title":  "Roster staff",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM009",
+                                          "title":  "Lead and manage people",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT004",
+                                          "title":  "Monitor work operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS007",
+                                          "title":  "Implement and monitor work health and safety practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBTWK501",
+                                          "title":  "Lead diversity and inclusion",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHKOP013",
+                                          "title":  "Plan cooking operations",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC028",
+                                          "title":  "Prepare appetisers and salads",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC029",
+                                          "title":  "Prepare stocks, sauces and soups",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC030",
+                                          "title":  "Prepare vegetable, fruit, eggs and farinaceous dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC035",
+                                          "title":  "Prepare poultry dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC036",
+                                          "title":  "Prepare meat dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC037",
+                                          "title":  "Prepare seafood dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC041",
+                                          "title":  "Produce cakes, pastries and breads",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC043",
+                                          "title":  "Work effectively as a cook",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  12000,
+                        "fees":  {
+                                     "tuition":  9750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 },
+                        "advancedStandingFrom":  "SIT40521",
+                        "weeksWithStanding":  30,
+                        "instalments":  5
+                    },
+                    {
+                        "code":  "SIT60322",
+                        "title":  "Advanced Diploma of Hospitality Management",
+                        "cricos":  "110238G",
+                        "aqfLevel":  "Level 6",
+                        "durationWeeks":  30,
+                        "durationText":  "30 weeks including 2 weeks term break (Advanced standing)",
+                        "deliveryMode":  "Face to face at MVC: theory at Level 2 West, 50 Grenfell Street and practical training at the kitchen campus, 78 Currie Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None stated on page (Course Guide: \"Not applicable\")",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Presentations/Observation, Written reports/reflection, Portfolio of work/simulation, Comprehensive projects",
+                        "description":  "This qualification reflects the role of highly skilled senior managers who use a broad range of hospitality skills combined with specialised managerial skills and substantial knowledge of industry to coordinate hospitality operations. They operate with significant autonomy and are responsible for making strategic business management decisions. This qualification provides a pathway to work in any hospitality industry sector and for a diversity of employers including restaurants, hotels, motels, catering operations, clubs, pubs, cafés, and coffee shops.",
+                        "url":  "https://mvc.edu.au/course/sit60322-advanced-diploma-of-hospitality-management/",
+                        "units":  [
+                                      {
+                                          "code":  "BSBOPS601",
+                                          "title":  "Develop and implement business plans",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBFIN601",
+                                          "title":  "Manage organisational finances",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN011",
+                                          "title":  "Manage physical assets",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM010",
+                                          "title":  "Recruit, select and induct staff",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM012",
+                                          "title":  "Monitor staff performance",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMPR014",
+                                          "title":  "Develop and implement marketing strategies",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXWHS008",
+                                          "title":  "Establish and maintain a work health and safety system",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXCCS016",
+                                          "title":  "Develop and manage quality customer service practices",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN010",
+                                          "title":  "Prepare and monitor budgets",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXGLC002",
+                                          "title":  "Identify and manage legal risks and comply with law",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT005",
+                                          "title":  "Establish and conduct business relationships",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXFIN009",
+                                          "title":  "Manage finances within a budget",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXHRM009",
+                                          "title":  "Lead and manage people",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "SITXMGT004",
+                                          "title":  "Monitor work operations",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBTWK501",
+                                          "title":  "Lead diversity and inclusion",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXCOM010",
+                                          "title":  "Manage conflict",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXHRM008",
+                                          "title":  "Roster staff",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXFSA005",
+                                          "title":  "Use hygienic practices for food safety",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXFSA006",
+                                          "title":  "Participate in safe food handling practices",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHKOP013",
+                                          "title":  "Plan cooking operations",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITXINV006",
+                                          "title":  "Receive, store and maintain stock",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHPAT016",
+                                          "title":  "Produce desserts",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC023",
+                                          "title":  "Use food preparation equipment",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC027",
+                                          "title":  "Prepare dishes using basic methods of cookery",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC028",
+                                          "title":  "Prepare appetisers and salads",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC029",
+                                          "title":  "Prepare stocks, sauces and soups",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC030",
+                                          "title":  "Prepare vegetable, fruit, eggs and farinaceous dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC035",
+                                          "title":  "Prepare poultry dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC036",
+                                          "title":  "Prepare meat dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC037",
+                                          "title":  "Prepare seafood dishes",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC041",
+                                          "title":  "Produce cakes, pastries and breads",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC042",
+                                          "title":  "Prepare food to meet special dietary requirements",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "SITHCCC043",
+                                          "title":  "Work effectively as a cook",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  12000,
+                        "fees":  {
+                                     "tuition":  9750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 },
+                        "advancedStandingFrom":  "SIT50422",
+                        "weeksWithStanding":  30,
+                        "instalments":  5
+                    },
+                    {
+                        "code":  "BSB50420",
+                        "title":  "Diploma of Leadership and Management",
+                        "cricos":  "104305G",
+                        "aqfLevel":  "Level 5",
+                        "durationWeeks":  52,
+                        "durationText":  "52 weeks including 4 weeks break",
+                        "deliveryMode":  "Face to face at MVC, Level 2 West, 50 Grenfell Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None stated on page (Course Guide: \"Not applicable\")",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Direct Evidence gathering (Demonstration)., Direct Evidence gathering (Finished Product-Project)., Indirect Evidence gathering (role play)., Indirect Evidence gathering (workplace simulation)., Research, case study, assignment, report writing., Questioning (interview, exam, test, quiz)., Third Party Report",
+                        "description":  "This qualification reflects the role of individuals who apply knowledge, practical skills and experience in leadership and management across a range of enterprise and industry contexts. Individuals at this level display initiative and judgement in planning, organising, implementing, and monitoring their own workload and the workload of others. They use communication skills to support individuals and teams to meet organisational or enterprise requirements.",
+                        "url":  "https://mvc.edu.au/course/bsb50420-diploma-of-leadership-and-management/",
+                        "units":  [
+                                      {
+                                          "code":  "BSBCMM511",
+                                          "title":  "Communicate with influence",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBCRT511",
+                                          "title":  "Develop critical thinking in others",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBLDR523",
+                                          "title":  "Lead and manage effective workplace relationships",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBOPS502",
+                                          "title":  "Manage business operational plans",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBPEF502",
+                                          "title":  "Develop and use emotional intelligence",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBTWK502",
+                                          "title":  "Manage team effectiveness",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBSUS511",
+                                          "title":  "Develop workplace policies and procedures for sustainability",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBSTR502",
+                                          "title":  "Facilitate continuous improvement",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBWHS521",
+                                          "title":  "Ensure a safe workplace for a work area",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBTEC404",
+                                          "title":  "Use digital technologies to collaborate in a work environment",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBOPS501",
+                                          "title":  "Manage business resources",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBFIN501",
+                                          "title":  "Manage budgets and financial plans",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  12000,
+                        "fees":  {
+                                     "tuition":  9750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 }
+                    },
+                    {
+                        "code":  "BSB60420",
+                        "title":  "Advanced Diploma of Leadership and Management",
+                        "cricos":  "106030B",
+                        "aqfLevel":  "Level 6",
+                        "durationWeeks":  52,
+                        "durationText":  "52 weeks including 4 weeks term break",
+                        "deliveryMode":  "Face to face at MVC, Level 2 West, 50 Grenfell Street, Adelaide; 20 scheduled hours a week, plus at least 5 hours a week of structured self-paced study. No online or distance component.",
+                        "workPlacement":  "None stated on page (Course Guide: \"Not applicable\")",
+                        "licensing":  "No licence applies; this qualification does not lead to an occupational licence.",
+                        "assessmentMethods":  "Written questions, Roleplay, Presentations/Observation, Written reports/reflection, Portfolio of work/simulation, Comprehensive projects",
+                        "description":  "This qualification reflects the role of individuals who apply specialised knowledge and skills, together with experience in leadership and management, across a range of enterprise and industry contexts. Individuals at this level use initiative and judgement to plan and implement a range of leadership and management functions, with accountability for personal and team outcomes within broad parameters. They use cognitive and communication skills to identify, analyse and synthesise information from a variety of sources and transfer their knowledge to others, and creative or conceptual skills to express ideas and perspectives or respond to complex problems.",
+                        "url":  "https://mvc.edu.au/course/bsb60420-advanced-diploma-of-leadership-and-management/",
+                        "units":  [
+                                      {
+                                          "code":  "BSBOPS601",
+                                          "title":  "Develop and implement business plans",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBCRT611",
+                                          "title":  "Apply critical thinking for complex problem solving",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBSTR601",
+                                          "title":  "Manage innovation and continuous improvement",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBLDR601",
+                                          "title":  "Lead and manage organisational change",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBLDR602",
+                                          "title":  "Provide leadership across the organisation",
+                                          "type":  "Core"
+                                      },
+                                      {
+                                          "code":  "BSBPEF501",
+                                          "title":  "Manage personal and professional development",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBXCM501",
+                                          "title":  "Lead communication in the workplace",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBHRM613",
+                                          "title":  "Contribute to the development of learning and development strategies",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBSUS601",
+                                          "title":  "Lead corporate social responsibility",
+                                          "type":  "Elective"
+                                      },
+                                      {
+                                          "code":  "BSBHRM614",
+                                          "title":  "Contribute to strategic workforce planning",
+                                          "type":  "Elective"
+                                      }
+                                  ],
+                        "publishedTotal":  14000,
+                        "fees":  {
+                                     "tuition":  11750,
+                                     "admin":  250,
+                                     "materials":  [
+                                                       {
+                                                           "item":  "Learning resources printing",
+                                                           "amount":  750
+                                                       },
+                                                       {
+                                                           "item":  "Learning resources licensing",
+                                                           "amount":  1250
+                                                       }
+                                                   ]
+                                 }
+                    }
+                ],
+    "docControl":  {
+                       "_comment":  "MVC-CMS controlled-document register for MVC letters, separate from ACI\u0027s NovaCore numbers. Key = course code, or a package\u0027s codes joined with + in course order. The Doc# and version are MVC\u0027s; the build writes them into the footer and the gate checks them.",
+                       "SIT30821+SIT40521+SIT50422":  {
+                                                          "cmsDocNumber":  "3299",
+                                                          "cmsRevision":  "1.3",
+                                                          "cmsRevisionDate":  "01-08-2025",
+                                                          "cmsApprovedDate":  "01-08-2025",
+                                                          "cmsNextReviewDate":  "01-08-2027",
+                                                          "cmsDocCreatedBy":  "RTO Administrator",
+                                                          "cmsApprovedBy":  "RTO Administrator",
+                                                          "cmsDocName":  "Commercial Cookery Package Letter of Offer Acceptance and Written Agreement onshore"
+                                                      },
+                       "SIT30821":  {
+                                        "cmsDocNumber":  "3299",
+                                        "cmsRevision":  "1.3",
+                                        "cmsRevisionDate":  "01-08-2025",
+                                        "cmsApprovedDate":  "01-08-2025",
+                                        "cmsNextReviewDate":  "01-08-2027",
+                                        "cmsDocCreatedBy":  "RTO Administrator",
+                                        "cmsApprovedBy":  "RTO Administrator",
+                                        "cmsDocName":  "Commercial Cookery Package Letter of Offer Acceptance and Written Agreement onshore",
+                                        "note":  "Interim: uses the package number 3299 until MVC-CMS issues a number for the single-course letter (user, 30 Oct 2026)."
+                                    },
+                       "SIT60322":  {
+                                        "cmsDocNumber":  "3299",
+                                        "cmsRevision":  "1.3",
+                                        "cmsRevisionDate":  "01-08-2025",
+                                        "cmsApprovedDate":  "01-08-2025",
+                                        "cmsNextReviewDate":  "01-08-2027",
+                                        "cmsDocCreatedBy":  "RTO Administrator",
+                                        "cmsApprovedBy":  "RTO Administrator",
+                                        "cmsDocName":  "Commercial Cookery Package Letter of Offer Acceptance and Written Agreement onshore",
+                                        "note":  "Interim: uses the package number 3299 until MVC-CMS issues a number for the single-course letter (user, 11 Nov 2026)."
+                                    }
+                   }
+}

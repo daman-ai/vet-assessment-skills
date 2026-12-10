@@ -27,6 +27,7 @@ $skills = [ordered] @{
     'marking'       = 'vet-marking'
     'auditor'       = 'vet-compliance'
     'pd'            = 'vet-compliance'
+    'loo'           = 'vet-admissions'
 }
 
 # NOTE: rto-validation-docs is versioned in this repo (plugins/vet-marking/skills)
@@ -57,3 +58,4 @@ Write-Host ''
 Write-Host 'Use it in Claude Code with:  /marking <UNITCODE>' -ForegroundColor Green
 Write-Host '                            /auditor  - RTO and CRICOS compliance against the 2025 Standards' -ForegroundColor Green
 Write-Host '                            /pd       - a professional development session pack' -ForegroundColor Green
+Write-Host '                            /loo      - a Letter of Offer and Written Agreement from an application' -ForegroundColor Green

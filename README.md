@@ -1,13 +1,14 @@
 # VET Assessment Skills
 
 Claude Code skills for **Meridian Vocational College (MVC)** and **Adelaide Culinary Institute /
-Adelaide Construction Institute (ACI)**: marking submitted student assessments, and running the
-RTO's own quality system against the 2025 Standards for RTOs and the ESOS framework.
+Adelaide Construction Institute (ACI)**: marking submitted student assessments, running the
+RTO's own quality system against the 2025 Standards for RTOs and the ESOS framework, and writing
+letters of offer for new students.
 
 > **The assessment pack builder, the curriculum registry (tas) and the end-to-end resource
 > production loop have moved to a private repository** — they now depend on live Google Sheets/Drive
 > access under the RTO's own service account, which has no place in a public repo. This repository
-> keeps the two plugins that don't: marking and compliance.
+> keeps the plugins that don't: marking, compliance and admissions.
 
 > **Made public by the RTO's decision.** The approved templates, logos, branding profiles and house
 > standards in this repository remain the property of Meridian Vocational College and Bush Tukka Pty
@@ -15,8 +16,10 @@ RTO's own quality system against the 2025 Standards for RTOs and the ESOS framew
 > and reuse the **engine** (scripts, gates, references); do not present the RTOs' documents, marks or
 > identities as your own.
 
-> **No API keys, no service-account keys, ever in this repository.** Nothing in `vet-marking` or
-> `vet-compliance` calls an external API or needs a credential of any kind.
+> **No API keys, no service-account keys, ever in this repository.** Nothing in `vet-marking`,
+> `vet-compliance` or `vet-admissions` needs a credential of any kind. The only web request `loo`
+> makes is an unauthenticated check that each course page on the college website opens before
+> its QR code is printed.
 
 ## Requirements
 
@@ -37,6 +40,7 @@ In Claude Code:
 /plugin marketplace add daman-ai/vet-assessment-skills
 /plugin install vet-marking@vet-skills
 /plugin install vet-compliance@vet-skills
+/plugin install vet-admissions@vet-skills
 ```
 
 **Zero-command for a whole team:** commit this to a shared project's `.claude/settings.json` and everyone who opens that project gets the plugin automatically:
@@ -46,7 +50,7 @@ In Claude Code:
   "extraKnownMarketplaces": {
     "vet-skills": { "source": { "source": "github", "repo": "daman-ai/vet-assessment-skills" } }
   },
-  "enabledPlugins": { "vet-marking@vet-skills": true, "vet-compliance@vet-skills": true }
+  "enabledPlugins": { "vet-marking@vet-skills": true, "vet-compliance@vet-skills": true, "vet-admissions@vet-skills": true }
 }
 ```
 
@@ -90,6 +94,12 @@ Build a professional development session pack for trainers and assessors:
 /pd
 ```
 
+Turn an application for enrolment into a Letter of Offer and Written Agreement (ACI Construction, ACI Culinary or MVC; international, or domestic for a short course). Real applications and finished letters carry student details - keep them out of this repository:
+
+```
+/loo
+```
+
 ## What's inside
 
 ```
@@ -121,4 +131,12 @@ plugins/vet-compliance/
   skills/pd/            the professional development pack: facilitator guide, slide deck, activity
                         worksheets, group allocation cards, model-answer copies, attendance and
                         evaluation record
+
+plugins/vet-admissions/
+  skills/loo/           the letter of offer: reads an application (online form PDF, scan, photo or
+                        Word), checks it for enrolment and visa risks, and fills the college's
+                        template - fee breakdown, monthly payment plan, course details and units,
+                        cover page with QR code - to the Standards for RTOs 2025, ESOS Act and
+                        National Code 2018; also a domestic short-course offer. A gate reads the
+                        finished letter back before it is issued
 ```

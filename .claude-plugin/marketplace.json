@@ -13,6 +13,11 @@
             "name": "vet-compliance",
             "source": "./plugins/vet-compliance",
             "description": "The RTO's own quality system rather than its student-facing materials: assess policies, procedures and records against the 2025 Standards for RTOs and the ESOS framework, uplift what is wrong, and design the evidence architecture, compliance calendar, registers, risk register and 12-month roadmap that make the outcome happen - every requirement cited to a verified instrument and every deliverable rendered from one assurance ledger. Includes the pd skill for ready-to-run trainer and assessor professional development session packs."
+        },
+        {
+            "name": "vet-admissions",
+            "source": "./plugins/vet-admissions",
+            "description": "Letters of offer for ACI and MVC: the loo skill reads an application for enrolment (online form PDF, scan, photo or Word), checks it for enrolment and visa risks, asks the qualification, start date and fee breakdown, checks the course on the college website, and fills that college's template - Adelaide Construction Institute, Adelaide Culinary Institute or Meridian Vocational College - into a compliant international Letter of Offer and Written Agreement (Standards for RTOs 2025, ESOS Act 2000, National Code 2018) with a fee breakdown, monthly payment plan, course details and units, and a cover page with QR code. Also writes a domestic Letter of Offer for a short course (no CRICOS, OSHC or visa content). Blocks issue on a gate that reads the finished letter back."
         }
     ]
 }

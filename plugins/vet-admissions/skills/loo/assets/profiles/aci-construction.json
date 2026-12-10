@@ -1,0 +1,595 @@
+{
+    "id":  "aci-construction",
+    "college":  "ACI Construction",
+    "aliases":  [
+                    "Adelaide Construction Institute",
+                    "construction"
+                ],
+    "tradingName":  "Adelaide Construction Institute",
+    "website":  "www.constructionadelaide.sa.edu.au",
+    "siteRoot":  "https://constructionadelaide.sa.edu.au",
+    "template":  "ACI-Construction-LOO-template.docx",
+    "photoUrl":  "https://constructionadelaide.sa.edu.au/wp-content/plugins/aci-site/assets/photos/{code}.jpg",
+    "taglinePattern":  "^Train\\. Build",
+    "courses":  [
+                    {
+                        "code":  "CPC20220",
+                        "title":  "Certificate II in Construction Pathways",
+                        "cricos":  "119202B",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  6000,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  500
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  2000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Uniform",
+                                                                               "amount":  200
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  6000,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  2000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  },
+                                     "early2027":  {
+                                                       "tuition":  6000,
+                                                       "admin":  300,
+                                                       "materials":  [
+                                                                         {
+                                                                             "item":  "Learning resources",
+                                                                             "amount":  500
+                                                                         },
+                                                                         {
+                                                                             "item":  "Training consumables",
+                                                                             "amount":  2000
+                                                                         },
+                                                                         {
+                                                                             "item":  "Uniform",
+                                                                             "amount":  200
+                                                                         }
+                                                                     ],
+                                                       "initialPayment":  {
+                                                                              "tuition":  500,
+                                                                              "materials":  700
+                                                                          }
+                                                   },
+                                     "list2027":  {
+                                                      "tuition":  7000,
+                                                      "admin":  300,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  2000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  700
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "CPC31020",
+                        "title":  "Certificate III in Solid Plastering",
+                        "cricos":  "119200D",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  8500,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  3500
+                                                                           },
+                                                                           {
+                                                                               "item":  "Uniform",
+                                                                               "amount":  200
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  11000,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  4000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  },
+                                     "early2027":  {
+                                                       "tuition":  8500,
+                                                       "admin":  300,
+                                                       "materials":  [
+                                                                         {
+                                                                             "item":  "Learning resources",
+                                                                             "amount":  1000
+                                                                         },
+                                                                         {
+                                                                             "item":  "Training consumables",
+                                                                             "amount":  3500
+                                                                         },
+                                                                         {
+                                                                             "item":  "Uniform",
+                                                                             "amount":  200
+                                                                         }
+                                                                     ],
+                                                       "initialPayment":  {
+                                                                              "tuition":  500,
+                                                                              "materials":  700
+                                                                          }
+                                                   },
+                                     "list2027":  {
+                                                      "tuition":  9500,
+                                                      "admin":  300,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  1000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  3500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  700
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "CPC40120",
+                        "title":  "Certificate IV in Building and Construction",
+                        "cricos":  "119199C",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  7700,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  2000
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  11000,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  2000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  },
+                                     "early2027":  {
+                                                       "tuition":  7700,
+                                                       "admin":  300,
+                                                       "materials":  [
+                                                                         {
+                                                                             "item":  "Learning resources",
+                                                                             "amount":  1000
+                                                                         },
+                                                                         {
+                                                                             "item":  "Training consumables",
+                                                                             "amount":  2000
+                                                                         }
+                                                                     ],
+                                                       "initialPayment":  {
+                                                                              "tuition":  500,
+                                                                              "materials":  700
+                                                                          }
+                                                   },
+                                     "list2027":  {
+                                                      "tuition":  8700,
+                                                      "admin":  300,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  1000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  2000
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  700
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "CPC50220",
+                        "title":  "Diploma of Building and Construction (Building)",
+                        "cricos":  "119198D",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  16200,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  3000
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  20500,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  2000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  },
+                                     "early2027":  {
+                                                       "tuition":  16200,
+                                                       "admin":  300,
+                                                       "materials":  [
+                                                                         {
+                                                                             "item":  "Learning resources",
+                                                                             "amount":  1000
+                                                                         },
+                                                                         {
+                                                                             "item":  "Training consumables",
+                                                                             "amount":  3000
+                                                                         }
+                                                                     ],
+                                                       "initialPayment":  {
+                                                                              "tuition":  500,
+                                                                              "materials":  700
+                                                                          }
+                                                   },
+                                     "list2027":  {
+                                                      "tuition":  17200,
+                                                      "admin":  300,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  1000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  3000
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  700
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "MSF30322",
+                        "title":  "Certificate III in Cabinet Making and Timber Technology",
+                        "cricos":  "119201C",
+                        "fees":  {
+                                     "promotional":  {
+                                                         "tuition":  17700,
+                                                         "admin":  300,
+                                                         "materials":  [
+                                                                           {
+                                                                               "item":  "Learning resources",
+                                                                               "amount":  1000
+                                                                           },
+                                                                           {
+                                                                               "item":  "Training consumables",
+                                                                               "amount":  4800
+                                                                           },
+                                                                           {
+                                                                               "item":  "Uniform",
+                                                                               "amount":  200
+                                                                           }
+                                                                       ],
+                                                         "initialPayment":  {
+                                                                                "tuition":  500,
+                                                                                "materials":  700
+                                                                            }
+                                                     },
+                                     "standard":  {
+                                                      "tuition":  17500,
+                                                      "admin":  800,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  500
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  5000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  200
+                                                                         }
+                                                  },
+                                     "early2027":  {
+                                                       "tuition":  17700,
+                                                       "admin":  300,
+                                                       "materials":  [
+                                                                         {
+                                                                             "item":  "Learning resources",
+                                                                             "amount":  1000
+                                                                         },
+                                                                         {
+                                                                             "item":  "Training consumables",
+                                                                             "amount":  4800
+                                                                         },
+                                                                         {
+                                                                             "item":  "Uniform",
+                                                                             "amount":  200
+                                                                         }
+                                                                     ],
+                                                       "initialPayment":  {
+                                                                              "tuition":  500,
+                                                                              "materials":  700
+                                                                          }
+                                                   },
+                                     "list2027":  {
+                                                      "tuition":  18700,
+                                                      "admin":  300,
+                                                      "materials":  [
+                                                                        {
+                                                                            "item":  "Learning resources",
+                                                                            "amount":  1000
+                                                                        },
+                                                                        {
+                                                                            "item":  "Training consumables",
+                                                                            "amount":  4800
+                                                                        },
+                                                                        {
+                                                                            "item":  "Uniform",
+                                                                            "amount":  200
+                                                                        }
+                                                                    ],
+                                                      "initialPayment":  {
+                                                                             "tuition":  500,
+                                                                             "materials":  700
+                                                                         }
+                                                  }
+                                 }
+                    },
+                    {
+                        "code":  "CPCWHS1001",
+                        "title":  "Prepare to work safely in the construction industry (White Card)",
+                        "cricos":  null,
+                        "domestic":  true,
+                        "url":  "https://constructionadelaide.sa.edu.au/white-card/",
+                        "units":  [
+                                      {
+                                          "code":  "CPCWHS1001",
+                                          "title":  "Prepare to work safely in the construction industry"
+                                      }
+                                  ],
+                        "outcome":  "Statement of Attainment and White Card",
+                        "standard":  {
+                                         "fee":  80,
+                                         "duration":  "1 day, face to face, 9:00 AM to 5:00 PM",
+                                         "location":  "Level 10 West, 50 Grenfell Street, Adelaide SA 5000",
+                                         "payment":  "In full before the course starts",
+                                         "assessment":  "Your trainer assesses you face to face on the training day, through practical activities and written and oral questions. On successful completion ACI issues your Statement of Attainment and your White Card.",
+                                         "bring":  [
+                                                       "Photo ID",
+                                                       "Your USI",
+                                                       "A pen and notepad",
+                                                       "Enclosed shoes",
+                                                       "A fully charged laptop"
+                                                   ],
+                                         "attendance":  "Attend the whole training day: White Card training is delivered face to face, with at least 6 hours of training, and cannot be completed online.",
+                                         "conduct":  "Follow the Student Code of Conduct and the safety rules your trainer gives you, including wearing enclosed shoes for the practical activities.",
+                                         "setBy":  "user, 29 Oct 2026: fee $80 (website), 1 day 9:00 AM to 5:00 PM, no set training day, ACI issues the Statement of Attainment and White Card on successful completion; bring photo ID, USI, pen and notepad, enclosed shoes, fully charged laptop; ACI is authorised to issue the White Card (user confirmed 29 Oct 2026)"
+                                     }
+                    }
+                ],
+    "docControl":  {
+                       "_comment":  "NovaCore controlled-document numbers, one per letter (a single course, or a package keyed CODE+CODE in course order). Set by the user 29 Oct 2026 from the NovaCore copies; the build writes them into the footer properties and the gate checks them. A course or package with no entry here has no controlled number: ask the user.",
+                       "CPC20220":  {
+                                        "cmsDocNumber":  "4434",
+                                        "cmsRevision":  "1.0",
+                                        "cmsRevisionDate":  "29 Oct 2026",
+                                        "cmsApprovedDate":  "29 Oct 2026",
+                                        "cmsNextReviewDate":  "29 Oct 2028",
+                                        "cmsDocCreatedBy":  "RTOADM"
+                                    },
+                       "CPC31020":  {
+                                        "cmsDocNumber":  "4435",
+                                        "cmsRevision":  "1.0",
+                                        "cmsRevisionDate":  "29 Oct 2026",
+                                        "cmsApprovedDate":  "29 Oct 2026",
+                                        "cmsNextReviewDate":  "29 Oct 2028",
+                                        "cmsDocCreatedBy":  "RTOADM"
+                                    },
+                       "CPC40120":  {
+                                        "cmsDocNumber":  "4436",
+                                        "cmsRevision":  "1.0",
+                                        "cmsRevisionDate":  "29 Oct 2026",
+                                        "cmsApprovedDate":  "29 Oct 2026",
+                                        "cmsNextReviewDate":  "29 Oct 2028",
+                                        "cmsDocCreatedBy":  "RTOADM"
+                                    },
+                       "CPC50220":  {
+                                        "cmsDocNumber":  "4437",
+                                        "cmsRevision":  "1.0",
+                                        "cmsRevisionDate":  "29 Oct 2026",
+                                        "cmsApprovedDate":  "29 Oct 2026",
+                                        "cmsNextReviewDate":  "29 Oct 2028",
+                                        "cmsDocCreatedBy":  "RTOADM"
+                                    },
+                       "MSF30322":  {
+                                        "cmsDocNumber":  "4438",
+                                        "cmsRevision":  "1.0",
+                                        "cmsRevisionDate":  "29 Oct 2026",
+                                        "cmsApprovedDate":  "29 Oct 2026",
+                                        "cmsNextReviewDate":  "29 Oct 2028",
+                                        "cmsDocCreatedBy":  "RTOADM"
+                                    },
+                       "CPC31020+CPC40120":  {
+                                                 "cmsDocNumber":  "4439",
+                                                 "cmsRevision":  "1.0",
+                                                 "cmsRevisionDate":  "29 Oct 2026",
+                                                 "cmsApprovedDate":  "29 Oct 2026",
+                                                 "cmsNextReviewDate":  "29 Oct 2028",
+                                                 "cmsDocCreatedBy":  "RTOADM"
+                                             },
+                       "CPC31020+CPC50220":  {
+                                                 "cmsDocNumber":  "4440",
+                                                 "cmsRevision":  "1.0",
+                                                 "cmsRevisionDate":  "29 Oct 2026",
+                                                 "cmsApprovedDate":  "29 Oct 2026",
+                                                 "cmsNextReviewDate":  "29 Oct 2028",
+                                                 "cmsDocCreatedBy":  "RTOADM"
+                                             },
+                       "CPCWHS1001":  {
+                                          "cmsDocNumber":  "4441",
+                                          "cmsRevision":  "1.1",
+                                          "cmsRevisionDate":  "29 Oct 2026",
+                                          "cmsApprovedDate":  "29 Oct 2026",
+                                          "cmsNextReviewDate":  "29 Oct 2028",
+                                          "cmsDocCreatedBy":  "RTOADM"
+                                      }
+                   },
+    "promotion":  {
+                      "name":  "BT 2026 promotional price list",
+                      "validTo":  "30/12/2026",
+                      "source":  "BT 2026 course Pricelist.xlsx (user, 30 Oct 2026)",
+                      "note":  "Default for letters issued on or before validTo; the user is still asked whether a further negotiated price applies."
+                  },
+    "priceLists":  {
+                       "_comment":  "2027 prices approved by the user 27 Nov 2026 for CPC31020, CPC40120 and MSF30322, and on the same rule (early = 2026 promotion, list = promotion + $1,000 tuition) for CPC20220 and CPC50220. Price list in force on the date of issue = the entry whose from/to (dd/MM/yyyy, inclusive, blank = open) covers it. A course with no fees under that basis uses fallbackBasis. Package CPC31020 + CPC40120 is $1,000 off the CPC40120 tuition: enter it as negotiated with a note.",
+                       "fallbackBasis":  "standard",
+                       "lists":  [
+                                     {
+                                         "basis":  "promotional",
+                                         "from":  "",
+                                         "to":  "30/12/2026",
+                                         "name":  "BT 2026 promotional price list"
+                                     },
+                                     {
+                                         "basis":  "early2027",
+                                         "from":  "31/12/2026",
+                                         "to":  "31/03/2027",
+                                         "name":  "2027 early-acceptance prices (= the 2026 promotion)"
+                                     },
+                                     {
+                                         "basis":  "list2027",
+                                         "from":  "01/04/2027",
+                                         "to":  "",
+                                         "name":  "2027 list prices (2026 promotion + $1,000 tuition)"
+                                     }
+                                 ]
+                   }
+}
