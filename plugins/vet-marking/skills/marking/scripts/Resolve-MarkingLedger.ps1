@@ -173,7 +173,26 @@ $resultsEntered = if ($L.PSObject.Properties.Name.Contains('resultsEnteredDate')
 } else { $marking }
 
 [void](Import-PublicHolidays)
-$dates = Get-MarkingDates -MarkingDate $marking -ResultsEnteredDate $resultsEntered
+
+# THE DATE OF ASSESSMENT, WHERE IT IS KNOWN RATHER THAN DERIVED. The offset puts
+# it a fortnight before marking, which is right for a batch marked in the normal
+# cycle and wrong whenever marking is late. A submission signed 30 May 2026 and
+# marked on 2 December derives 18 November — a date the learner was not assessed
+# on, printed on a signed SAR and on every observation sheet in the file. Stated
+# here it is an INPUT, reported so nobody reads it as the offset miscounted.
+$assessmentGiven = $null
+if ($L.PSObject.Properties.Name.Contains('assessmentDate') -and $L.assessmentDate) {
+    [datetime]$assessmentGiven = [datetime]::ParseExact("$($L.assessmentDate)", 'yyyy-MM-dd', $null)
+    if ($assessmentGiven.Date -gt $marking.Date) {
+        Fail ("assessmentDate {0} is after the marking date {1}. The assessment cannot have happened after it was marked." -f $assessmentGiven.ToString('yyyy-MM-dd'), $marking.ToString('yyyy-MM-dd'))
+    }
+}
+
+$dates = if ($assessmentGiven) {
+    Get-MarkingDates -MarkingDate $marking -ResultsEnteredDate $resultsEntered -AssessmentDate $assessmentGiven
+} else {
+    Get-MarkingDates -MarkingDate $marking -ResultsEnteredDate $resultsEntered
+}
 
 # AN EXTENSION THE ASSESSOR GRANTED. Resubmission due is five business days from
 # the marking date, and that is the rule. It is not the rule when the assessor
@@ -992,6 +1011,25 @@ foreach ($s in @($L.students)) {
         if     ($overall -eq 'NYC') { $dates.ResubmissionDueText }
         elseif ($overall -eq 'RW')  { $dates.ResubmissionDueText }
         else                        { 'N/A' }
+
+    # A COVER SHEET CORRECTION ONLY REACHES THE PAPER THROUGH coverSheet.fields.
+    # The builder walks that list and applies a correction as it passes the
+    # matching label, so a correction naming a label the list does not carry is
+    # dropped — in silence, while the ledger records that the value was fixed.
+    # That is the worst shape this skill has: a record saying a wrong student ID
+    # was corrected, attached to a document still carrying the wrong one. Refuse
+    # it here and name the label.
+    foreach ($c in @($(if ($s.PSObject.Properties.Name.Contains('coverSheetCorrections')) { $s.coverSheetCorrections } else { @() }))) {
+        if (-not $c) { continue }
+        if (-not $c.label) { Fail "${who}: a coverSheetCorrections entry has no label." ; continue }
+        if (-not $c.PSObject.Properties.Name.Contains('value') -or "$($c.value)" -eq '') {
+            Fail "${who}: coverSheetCorrections entry '$($c.label)' has no value."
+        }
+        $coverFieldLabels = @($(if ($L.PSObject.Properties.Name.Contains('coverSheet') -and $L.coverSheet) { @($L.coverSheet.fields) | ForEach-Object { "$($_.label)" } } else { @() }))
+        if ("$($c.label)" -notin $coverFieldLabels) {
+            Fail "${who}: coverSheetCorrections names '$($c.label)', which is not a label in coverSheet.fields. The builder only applies a correction while filling that field, so this one would be recorded and never written. Add it to coverSheet.fields."
+        }
+    }
 
     $unitCode = $L.unit.code
     $resolvedStudents += [pscustomobject]@{

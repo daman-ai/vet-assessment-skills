@@ -120,12 +120,24 @@ function Get-MarkingDates {
         [Parameter(Mandatory)][datetime]$MarkingDate,
         [int]$AssessmentOffsetDays = 14,
         [int]$ResubmissionBusinessDays = 5,
-        [datetime]$ResultsEnteredDate
+        [datetime]$ResultsEnteredDate,
+        # THE DAY THE ASSESSMENT ACTUALLY HAPPENED, where it is known and the
+        # offset would be wrong. The offset assumes marking follows assessment by
+        # a fortnight. That is the normal case and a false statement when it is
+        # not: work signed 30 May and marked in December derives an assessment
+        # date in November, and that date goes onto a signed SAR and onto an
+        # observation sheet as the day the learner was watched working.
+        # Given here it is an INPUT, used as stated and never rolled to a working
+        # day — rolling a date somebody has attested to would change the fact
+        # rather than tidy it.
+        [datetime]$AssessmentDate
     )
     Assert-YearCovered $MarkingDate
 
+    $stated        = $PSBoundParameters.ContainsKey('AssessmentDate')
     $rawAssessment = $MarkingDate.AddDays(-$AssessmentOffsetDays)
-    $assessment    = Get-WorkingDay -Date $rawAssessment -Direction Back
+    $assessment    = if ($stated) { $AssessmentDate } else { Get-WorkingDay -Date $rawAssessment -Direction Back }
+    if ($stated) { $rawAssessment = $AssessmentDate }
     $resub         = Add-BusinessDays -From $MarkingDate -Days $ResubmissionBusinessDays
     if (-not $PSBoundParameters.ContainsKey('ResultsEnteredDate')) { $ResultsEnteredDate = $MarkingDate }
 

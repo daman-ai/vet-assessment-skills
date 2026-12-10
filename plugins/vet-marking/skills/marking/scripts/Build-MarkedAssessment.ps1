@@ -154,7 +154,15 @@ function Get-OutcomeTargetIndex {
         # How far past the question's anchor rule 4 will look for the response
         # box. Two or three paragraphs is typical - the stem, a "Student
         # response" label, then the box.
-        [int]$ResponseBoxLookahead = 12
+        [int]$ResponseBoxLookahead = 12,
+        # A TASK COMMENT IS NOT AN ANSWER LINE. Rule 4 below looks for the first
+        # table after the anchor and treats it as the response box. Under an ACI
+        # Cert IV task heading that table is the printed "Maps to / Scenario" box,
+        # so the task comment landed between the scenario and the question,
+        # above all of the learner's work (CPCCBC4004, 10 Nov 2026), and every
+        # gate passed. Tasks placed with placeAfterTable pass this switch and
+        # keep the walk-back result: the end of the task's own work.
+        [switch]$NoResponseBox
     )
 
     $ti = [Math]::Max($From, $Next - 1)
@@ -211,7 +219,7 @@ function Get-OutcomeTargetIndex {
     # that box. Where rules 1 to 3 already landed inside the box, this changes
     # nothing at all.
     $chosenTbl = Get-ParagraphTable $Paragraphs[$ti]
-    if (-not ($chosenTbl -is [System.Xml.XmlElement])) {
+    if (-not $NoResponseBox -and -not ($chosenTbl -is [System.Xml.XmlElement])) {
         # The box is the first table opening after this question's anchor. The
         # lookahead stops a question whose response is plain paragraphs from
         # adopting the NEXT task's scenario or "Maps to" box as its own: a real
@@ -1770,7 +1778,7 @@ function Write-SnsChecklist {
         $cmtAt = -1
         for ($i = $start + 1; $i -lt $stop; $i++) {
             if ($nodes[$i].LocalName -ne 'p') { continue }
-            if ((Get-RunText $nodes[$i] $ns).Trim() -match '^Assessor (comments|Observations)') { $cmtAt = $i; break }
+            if ((Get-RunText $nodes[$i] $ns).Trim() -match '^Assessor (comments|Observations|observation notes|notes)') { $cmtAt = $i; break }
         }
         # A THIRD shape: the heading and its box are both rows of one table, so
         # the heading is never a body-level paragraph and the loop above finds
@@ -1786,7 +1794,7 @@ function Write-SnsChecklist {
                 for ($c = 0; $c -lt $tcs.Count; $c++) {
                     $ct = (Get-SnsCellText $tcs[$c] $ns)
                     if ($seen -lt 0) {
-                        if ($ct -match '^Assessor (comments|Observations)') { $seen = $c }
+                        if ($ct -match '^Assessor (comments|Observations|observation notes|notes)') { $seen = $c }
                         continue
                     }
                     if ($ct -eq '') { $bcellDirect = $tcs[$c]; break }
@@ -2679,7 +2687,7 @@ foreach ($mc in @($L.markedCopies)) {
                         "question '$($q.ref)': '$anchorText' appears $($hits.Count) times; give it a unique 'anchor' in the ledger, or an 'anchorAfter' naming text that appears once before the copy you mean"
                     })
                 } else {
-                    $located += [pscustomobject]@{ ref = $q.ref; outcome = $q.outcome; index = $hits[0] }
+                    $located += [pscustomobject]@{ ref = $q.ref; outcome = $q.outcome; index = $hits[0]; placeAfterTable = ($q.PSObject.Properties.Name.Contains('placeAfterTable') -and [bool]$q.placeAfterTable); qEnd = $(if ($q.PSObject.Properties.Name.Contains('endAnchor')) { "$($q.endAnchor)" } else { '' }) }
                 }
             }
             if ($problems.Count) {
@@ -2718,8 +2726,24 @@ foreach ($mc in @($L.markedCopies)) {
                 $q    = $located[$i]
                 $next = if ($i -lt $located.Count - 1) { $located[$i + 1].index } else { $tail }
 
+                # 'endAnchor' on a QUESTION (23 Nov 2026, SITXCCS015): a scenario box printed
+                # between this answer and the next stem belongs to neither, and the verdict
+                # landed at the foot of it. Names the first paragraph past the answer.
+                if ($q.qEnd) {
+                    $qe = @(Find-ParagraphIndex -Paragraphs $paras -Ns $ns -Text $q.qEnd | Where-Object { $_ -gt $q.index -and $_ -le $next })
+                    if (-not $qe.Count) { throw "$($s.fullName) / $($q.ref): endAnchor '$($q.qEnd)' was not found before the next question. Nothing was written." }
+                    $next = $qe[0]
+                }
                 $isLast = ($i -eq $located.Count - 1)
-                $ti     = Get-OutcomeTargetIndex -Paragraphs $paras -Ns $ns -From $q.index -Next $next -NoHeadingSkip:$isLast
+                # 'placeAfterTable' on a QUESTION (10 Nov 2026, BSBCMM511): where the learner
+                # answers in body text BELOW the task's instruction table, rule 4 took that
+                # table for the response box and printed the verdict above the answer.
+                $qAfter = [bool]$q.placeAfterTable
+                # A question's own endAnchor (2 Dec 2026, BSBOPS501): the bound is a heading, not the next
+                # stem, so rule 3 must not skip back over this answer. MVC packs put the last answer
+                # box and the next task's heading rows in ONE table, and the skip carried the verdict
+                # up into this task's own 'Word guide' row.
+                $ti     = Get-OutcomeTargetIndex -Paragraphs $paras -Ns $ns -From $q.index -Next $next -NoHeadingSkip:($isLast -or [bool]$q.qEnd) -NoResponseBox:$qAfter
                 $target = $paras[$ti]
 
                 $isS  = ($q.outcome -eq 'S')
@@ -3038,7 +3062,7 @@ foreach ($mc in @($L.markedCopies)) {
                         $next = $eHits[0]
                     }
                     $boundIsHeading = ([bool]$t.endAnchor) -or ($i -eq $tLoc.Count - 1)
-                    $ti     = Get-OutcomeTargetIndex -Paragraphs $paras -Ns $ns -From $t.index -Next $next -NoHeadingSkip:$boundIsHeading
+                    $ti     = Get-OutcomeTargetIndex -Paragraphs $paras -Ns $ns -From $t.index -Next $next -NoHeadingSkip:$boundIsHeading -NoResponseBox:([bool]$t.placeAfterTable)
                     $target = $paras[$ti]
                     if ($t.placeAfterTable) {
                         # the OUTERMOST table the target sits in, so a nested

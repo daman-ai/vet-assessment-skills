@@ -542,6 +542,9 @@ function Build-AttemptChargeNotice {
     if ($Student.PSObject.Properties.Name -contains 'attempt' -and $Student.attempt) { $attempt = [int]$Student.attempt }
     # One charge only (RTO ruling, 13 Oct 2026: the maximum is $150) - the chargeable attempt and no other.
     if ($attempt -ne $from) { return '' }
+    # a charge waived on ruling is not announced either (7 Dec 2026: Hafizullah ABDULLAH, attempt 4,
+    # 'no invoice' - the red line printed while Invoice Raised stayed unticked)
+    if ($Student.PSObject.Properties.Name -contains 'invoiceWaivedOnRuling' -and $Student.invoiceWaivedOnRuling) { return '' }
     # nothing submitted, nothing marked, nothing charged
     if ($Student.PSObject.Properties.Name -contains 'results' -and @($Student.results).Count -and -not @($Student.results | Where-Object { $_.submitted }).Count) { return '' }
     "A charge of $fee will be applicable for assessment marking of this $(Get-Ordinal $attempt) attempt of assessment."

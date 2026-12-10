@@ -1,5 +1,15 @@
 ﻿# Changelog
 
+## v2.15.0 — 10 December 2026
+
+### Late marking keeps the real assessment date, and three fixes from November and December runs
+
+- **`assessmentDate` in the ledger.** The date of assessment is marking date minus 14 days, which is wrong when marking is late: work signed 30 May and marked 2 December derived 18 November. Where the real date is known, set `assessmentDate` and `Resolve-MarkingLedger` uses it instead of the offset (`Get-MarkingDates -AssessmentDate`). See *When marking is late* in `references/date-rules.md`.
+- **A charge waived on ruling is not announced.** `invoiceWaivedOnRuling` on a student suppresses the red invoice line, which had printed while Invoice Raised stayed unticked (7 Dec 2026).
+- **A task comment is not an answer line.** Under an ACI Cert IV task heading, rule 4 took the printed "Maps to / Scenario" box for the response box, so the task comment landed above the learner's work and every gate passed (CPCCBC4004, 10 Nov 2026). A task placed with `placeAfterTable` now skips rule 4 (`-NoResponseBox`) and keeps the walk-back result: the end of the task's own work.
+- **Questions placed after the table.** `MarkedCopyInAnswerSpace` exempts a loose verdict only inside the block of a question the ledger marks `placeAfterTable` (BSBCMM511, 10 Nov 2026).
+- **Prerequisite cache** refreshed with the units marked since November.
+
 ## v2.14.0 — 4 November 2026
 
 ### Margin notes stay on the column, and only the latest attempt is on the right

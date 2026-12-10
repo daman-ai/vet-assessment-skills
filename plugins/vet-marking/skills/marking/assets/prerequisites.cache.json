@@ -73,6 +73,18 @@
                       "checkedOn":  "2026-09-28",
                       "note":  null
                   },
+    "BSBFIN601":  {
+                      "unit":  "BSBFIN601",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBFIN601?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBFIN601/unitdetails",
+                      "checkedOn":  "2026-11-16",
+                      "note":  null
+                  },
     "BSBHRM613":  {
                       "unit":  "BSBHRM613",
                       "status":  "none",
@@ -85,6 +97,18 @@
                       "checkedOn":  "2026-09-10",
                       "note":  null
                   },
+    "BSBLDR523":  {
+                      "unit":  "BSBLDR523",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBLDR523?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBLDR523/unitdetails",
+                      "checkedOn":  "2026-12-02",
+                      "note":  null
+                  },
     "BSBLDR601":  {
                       "unit":  "BSBLDR601",
                       "status":  "none",
@@ -95,6 +119,18 @@
                       "source":  "https://training.gov.au/api/training/BSBLDR601?api-version=1.0\u0026include=all",
                       "pageUrl":  "https://training.gov.au/training/details/BSBLDR601/unitdetails",
                       "checkedOn":  "2026-09-28",
+                      "note":  null
+                  },
+    "BSBLDR602":  {
+                      "unit":  "BSBLDR602",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBLDR602?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBLDR602/unitdetails",
+                      "checkedOn":  "2026-11-16",
                       "note":  null
                   },
     "BSBLDR811":  {
@@ -121,6 +157,18 @@
                       "checkedOn":  "2026-09-10",
                       "note":  null
                   },
+    "BSBOPS501":  {
+                      "unit":  "BSBOPS501",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBOPS501?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBOPS501/unitdetails",
+                      "checkedOn":  "2026-12-02",
+                      "note":  null
+                  },
     "BSBOPS502":  {
                       "unit":  "BSBOPS502",
                       "status":  "none",
@@ -131,6 +179,18 @@
                       "source":  "https://training.gov.au/api/training/BSBOPS502?api-version=1.0\u0026include=all",
                       "pageUrl":  "https://training.gov.au/training/details/BSBOPS502/unitdetails",
                       "checkedOn":  "2026-10-08",
+                      "note":  null
+                  },
+    "BSBOPS504":  {
+                      "unit":  "BSBOPS504",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBOPS504?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBOPS504/unitdetails",
+                      "checkedOn":  "2026-11-19",
                       "note":  null
                   },
     "BSBOPS601":  {
@@ -169,6 +229,42 @@
                       "checkedOn":  "2026-10-07",
                       "note":  null
                   },
+    "BSBPMG532":  {
+                      "unit":  "BSBPMG532",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBPMG532?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBPMG532/unitdetails",
+                      "checkedOn":  "2026-11-19",
+                      "note":  null
+                  },
+    "BSBPMG538":  {
+                      "unit":  "BSBPMG538",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBPMG538?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBPMG538/unitdetails",
+                      "checkedOn":  "2026-11-19",
+                      "note":  null
+                  },
+    "BSBSTR502":  {
+                      "unit":  "BSBSTR502",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBSTR502?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBSTR502/unitdetails",
+                      "checkedOn":  "2026-11-16",
+                      "note":  null
+                  },
     "BSBSUS601":  {
                       "unit":  "BSBSUS601",
                       "status":  "none",
@@ -181,6 +277,18 @@
                       "checkedOn":  "2026-10-09",
                       "note":  null
                   },
+    "BSBTEC404":  {
+                      "unit":  "BSBTEC404",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBTEC404?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBTEC404/unitdetails",
+                      "checkedOn":  "2026-12-02",
+                      "note":  null
+                  },
     "BSBTWK502":  {
                       "unit":  "BSBTWK502",
                       "status":  "none",
@@ -191,6 +299,18 @@
                       "source":  "https://training.gov.au/api/training/BSBTWK502?api-version=1.0\u0026include=all",
                       "pageUrl":  "https://training.gov.au/training/details/BSBTWK502/unitdetails",
                       "checkedOn":  "2026-10-09",
+                      "note":  null
+                  },
+    "BSBWHS513":  {
+                      "unit":  "BSBWHS513",
+                      "status":  "none",
+                      "prerequisites":  [
+
+                                        ],
+                      "prerequisitesConfirmedNone":  true,
+                      "source":  "https://training.gov.au/api/training/BSBWHS513?api-version=1.0\u0026include=all",
+                      "pageUrl":  "https://training.gov.au/training/details/BSBWHS513/unitdetails",
+                      "checkedOn":  "2026-11-19",
                       "note":  null
                   },
     "CPCCBC4001":  {
@@ -215,6 +335,18 @@
                        "source":  "https://training.gov.au/api/training/CPCCBC4002?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/CPCCBC4002/unitdetails",
                        "checkedOn":  "2026-10-07",
+                       "note":  null
+                   },
+    "CPCCBC4003":  {
+                       "unit":  "CPCCBC4003",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4003?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4003/unitdetails",
+                       "checkedOn":  "2026-11-10",
                        "note":  null
                    },
     "CPCCBC4004":  {
@@ -265,6 +397,49 @@
                        "checkedOn":  "2026-10-07",
                        "note":  null
                    },
+    "CPCCBC4008":  {
+                       "unit":  "CPCCBC4008",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4008?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4008/unitdetails",
+                       "checkedOn":  "2026-11-10",
+                       "note":  null
+                   },
+    "CPCCBC4009":  {
+                       "unit":  "CPCCBC4009",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4009?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4009/unitdetails",
+                       "checkedOn":  "2026-11-10",
+                       "note":  null
+                   },
+    "CPCCBC4010":  {
+                       "unit":  "CPCCBC4010",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "CPCCBC4001",
+                                                 "title":  "Apply building codes and standards to the construction process for Class 1 and 10 buildings"
+                                             },
+                                             {
+                                                 "code":  "CPCCBC4053",
+                                                 "title":  "Apply building codes and standards to the construction process for Class 2 to 9 Type C buildings"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4010?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4010/unitdetails",
+                       "checkedOn":  "2026-11-10",
+                       "note":  null
+                   },
     "CPCCBC4012":  {
                        "unit":  "CPCCBC4012",
                        "status":  "none",
@@ -277,6 +452,18 @@
                        "checkedOn":  "2026-10-07",
                        "note":  null
                    },
+    "CPCCBC4013":  {
+                       "unit":  "CPCCBC4013",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4013?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4013/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "CPCCBC4014":  {
                        "unit":  "CPCCBC4014",
                        "status":  "none",
@@ -287,6 +474,18 @@
                        "source":  "https://training.gov.au/api/training/CPCCBC4014?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/CPCCBC4014/unitdetails",
                        "checkedOn":  "2026-10-07",
+                       "note":  null
+                   },
+    "CPCCBC4018":  {
+                       "unit":  "CPCCBC4018",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC4018?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC4018/unitdetails",
+                       "checkedOn":  "2026-11-10",
                        "note":  null
                    },
     "CPCCBC4021":  {
@@ -323,6 +522,133 @@
                        "source":  "https://training.gov.au/api/training/CPCCBC4053?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/CPCCBC4053/unitdetails",
                        "checkedOn":  "2026-10-07",
+                       "note":  null
+                   },
+    "CPCCBC5001":  {
+                       "unit":  "CPCCBC5001",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5001?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5001/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5002":  {
+                       "unit":  "CPCCBC5002",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5002?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5002/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5003":  {
+                       "unit":  "CPCCBC5003",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5003?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5003/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5005":  {
+                       "unit":  "CPCCBC5005",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5005?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5005/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5007":  {
+                       "unit":  "CPCCBC5007",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5007?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5007/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5010":  {
+                       "unit":  "CPCCBC5010",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5010?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5010/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5011":  {
+                       "unit":  "CPCCBC5011",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5011?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5011/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5013":  {
+                       "unit":  "CPCCBC5013",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5013?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5013/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5018":  {
+                       "unit":  "CPCCBC5018",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "CPCCBC4053",
+                                                 "title":  "Apply building codes and standards to the construction process for Class 2 to 9 Type C buildings"
+                                             },
+                                             {
+                                                 "code":  "CPCCBC5001",
+                                                 "title":  "Apply building codes and standards to the construction process for Type B construction"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5018?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5018/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "CPCCBC5019":  {
+                       "unit":  "CPCCBC5019",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCCBC5019?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCBC5019/unitdetails",
+                       "checkedOn":  "2026-11-19",
                        "note":  null
                    },
     "CPCCCM2006":  {
@@ -550,6 +876,21 @@
                        "checkedOn":  "2026-10-13",
                        "note":  null
                    },
+    "CPCCVE1011":  {
+                       "unit":  "CPCCVE1011",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "CPCCWHS2001",
+                                                 "title":  "Apply WHS requirements, policies and procedures in the construction industry"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/CPCCVE1011?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCCVE1011/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "CPCCWHS1001":  {
                         "unit":  "CPCCWHS1001",
                         "status":  "none",
@@ -586,6 +927,18 @@
                        "checkedOn":  "2026-10-07",
                        "note":  null
                    },
+    "CPCSUS5001":  {
+                       "unit":  "CPCSUS5001",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/CPCSUS5001?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/CPCSUS5001/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "CPCWHS1001":  {
                        "unit":  "CPCWHS1001",
                        "status":  "none",
@@ -596,6 +949,298 @@
                        "source":  "https://training.gov.au/api/training/CPCWHS1001?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/CPCWHS1001/unitdetails",
                        "checkedOn":  "2026-09-03",
+                       "note":  null
+                   },
+    "SITHCCC023":  {
+                       "unit":  "SITHCCC023",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC023?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC023/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC027":  {
+                       "unit":  "SITHCCC027",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC027?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC027/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC028":  {
+                       "unit":  "SITHCCC028",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC028?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC028/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC029":  {
+                       "unit":  "SITHCCC029",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC029?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC029/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC030":  {
+                       "unit":  "SITHCCC030",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC030?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC030/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC031":  {
+                       "unit":  "SITHCCC031",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC031?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC031/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC032":  {
+                       "unit":  "SITHCCC032",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC032?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC032/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC035":  {
+                       "unit":  "SITHCCC035",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC035?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC035/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC036":  {
+                       "unit":  "SITHCCC036",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC036?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC036/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC037":  {
+                       "unit":  "SITHCCC037",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC037?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC037/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC038":  {
+                       "unit":  "SITHCCC038",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC038?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC038/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC041":  {
+                       "unit":  "SITHCCC041",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC041?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC041/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC042":  {
+                       "unit":  "SITHCCC042",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC042?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC042/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC043":  {
+                       "unit":  "SITHCCC043",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC043?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC043/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHCCC044":  {
+                       "unit":  "SITHCCC044",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITHCCC027",
+                                                 "title":  "Prepare dishes using basic methods of cookery"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHCCC044?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHCCC044/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHKOP009":  {
+                       "unit":  "SITHKOP009",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHKOP009?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHKOP009/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITHKOP010":  {
+                       "unit":  "SITHKOP010",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITHKOP010?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHKOP010/unitdetails",
+                       "checkedOn":  "2026-11-19",
                        "note":  null
                    },
     "SITHKOP012":  {
@@ -625,6 +1270,21 @@
                        "checkedOn":  "2026-10-08",
                        "note":  null
                    },
+    "SITHKOP013":  {
+                       "unit":  "SITHKOP013",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHKOP013?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHKOP013/unitdetails",
+                       "checkedOn":  "2026-11-17",
+                       "note":  null
+                   },
     "SITHKOP015":  {
                        "unit":  "SITHKOP015",
                        "status":  "found",
@@ -640,6 +1300,21 @@
                        "checkedOn":  "2026-10-29",
                        "note":  null
                    },
+    "SITHPAT014":  {
+                       "unit":  "SITHPAT014",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHPAT014?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHPAT014/unitdetails",
+                       "checkedOn":  "2026-12-03",
+                       "note":  null
+                   },
     "SITHPAT016":  {
                        "unit":  "SITHPAT016",
                        "status":  "found",
@@ -653,6 +1328,36 @@
                        "source":  "https://training.gov.au/api/training/SITHPAT016?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/SITHPAT016/unitdetails",
                        "checkedOn":  "2026-09-02",
+                       "note":  null
+                   },
+    "SITHPAT018":  {
+                       "unit":  "SITHPAT018",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHPAT018?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHPAT018/unitdetails",
+                       "checkedOn":  "2026-12-03",
+                       "note":  null
+                   },
+    "SITHPAT019":  {
+                       "unit":  "SITHPAT019",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITHPAT019?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITHPAT019/unitdetails",
+                       "checkedOn":  "2026-12-03",
                        "note":  null
                    },
     "SITHPAT020":  {
@@ -694,6 +1399,30 @@
                        "checkedOn":  "2026-10-09",
                        "note":  null
                    },
+    "SITXCOM010":  {
+                       "unit":  "SITXCOM010",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXCOM010?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXCOM010/unitdetails",
+                       "checkedOn":  "2026-11-17",
+                       "note":  null
+                   },
+    "SITXFIN009":  {
+                       "unit":  "SITXFIN009",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXFIN009?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXFIN009/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "SITXFIN010":  {
                        "unit":  "SITXFIN010",
                        "status":  "none",
@@ -704,6 +1433,18 @@
                        "source":  "https://training.gov.au/api/training/SITXFIN010?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/SITXFIN010/unitdetails",
                        "checkedOn":  "2026-10-09",
+                       "note":  null
+                   },
+    "SITXFIN011":  {
+                       "unit":  "SITXFIN011",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXFIN011?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXFIN011/unitdetails",
+                       "checkedOn":  "2026-11-16",
                        "note":  null
                    },
     "SITXFSA005":  {
@@ -728,6 +1469,25 @@
                        "source":  "https://training.gov.au/api/training/SITXFSA006?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/SITXFSA006/unitdetails",
                        "checkedOn":  "2026-09-02",
+                       "note":  null
+                   },
+    "SITXFSA008":  {
+                       "unit":  "SITXFSA008",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             },
+                                             {
+                                                 "code":  "SITXFSA006",
+                                                 "title":  "Participate in safe food handling practices"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITXFSA008?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXFSA008/unitdetails",
+                       "checkedOn":  "2026-11-19",
                        "note":  null
                    },
     "SITXGLC002":  {
@@ -766,6 +1526,69 @@
                        "checkedOn":  "2026-09-08",
                        "note":  null
                    },
+    "SITXHRM009":  {
+                       "unit":  "SITXHRM009",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXHRM009?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXHRM009/unitdetails",
+                       "checkedOn":  "2026-11-17",
+                       "note":  null
+                   },
+    "SITXHRM010":  {
+                       "unit":  "SITXHRM010",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXHRM010?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXHRM010/unitdetails",
+                       "checkedOn":  "2026-11-16",
+                       "note":  null
+                   },
+    "SITXHRM012":  {
+                       "unit":  "SITXHRM012",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXHRM012?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXHRM012/unitdetails",
+                       "checkedOn":  "2026-11-16",
+                       "note":  null
+                   },
+    "SITXINV006":  {
+                       "unit":  "SITXINV006",
+                       "status":  "found",
+                       "prerequisites":  [
+                                             {
+                                                 "code":  "SITXFSA005",
+                                                 "title":  "Use hygienic practices for food safety"
+                                             }
+                                         ],
+                       "prerequisitesConfirmedNone":  false,
+                       "source":  "https://training.gov.au/api/training/SITXINV006?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXINV006/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITXINV007":  {
+                       "unit":  "SITXINV007",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXINV007?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXINV007/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "SITXMGT004":  {
                        "unit":  "SITXMGT004",
                        "status":  "none",
@@ -790,6 +1613,30 @@
                        "checkedOn":  "2026-10-08",
                        "note":  null
                    },
+    "SITXMPR014":  {
+                       "unit":  "SITXMPR014",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXMPR014?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXMPR014/unitdetails",
+                       "checkedOn":  "2026-11-16",
+                       "note":  null
+                   },
+    "SITXWHS005":  {
+                       "unit":  "SITXWHS005",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXWHS005?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXWHS005/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
     "SITXWHS006":  {
                        "unit":  "SITXWHS006",
                        "status":  "none",
@@ -800,6 +1647,30 @@
                        "source":  "https://training.gov.au/api/training/SITXWHS006?api-version=1.0\u0026include=all",
                        "pageUrl":  "https://training.gov.au/training/details/SITXWHS006/unitdetails",
                        "checkedOn":  "2026-09-02",
+                       "note":  null
+                   },
+    "SITXWHS007":  {
+                       "unit":  "SITXWHS007",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXWHS007?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXWHS007/unitdetails",
+                       "checkedOn":  "2026-11-19",
+                       "note":  null
+                   },
+    "SITXWHS008":  {
+                       "unit":  "SITXWHS008",
+                       "status":  "none",
+                       "prerequisites":  [
+
+                                         ],
+                       "prerequisitesConfirmedNone":  true,
+                       "source":  "https://training.gov.au/api/training/SITXWHS008?api-version=1.0\u0026include=all",
+                       "pageUrl":  "https://training.gov.au/training/details/SITXWHS008/unitdetails",
+                       "checkedOn":  "2026-11-16",
                        "note":  null
                    },
     "TAELED803":  {

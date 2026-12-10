@@ -1227,6 +1227,26 @@ if ($M) {
         $fileLoose = @()
         try {
             $paras = @(Get-BodyParagraphs $pkg)
+            # QUESTIONS PLACED AFTER THE TABLE (10 Nov 2026, BSBCMM511). A question the
+            # ledger marks placeAfterTable has its learner's answer in body text below
+            # the task's own table, so its verdict is loose by design. Exempt a loose
+            # line only inside that question's block: its anchor to the next anchor.
+            $qaRanges = @()
+            $spQs = @($markedExpected[$name].student.results | ForEach-Object { @($_.questions) } | Where-Object { $_ -and $_.anchor })
+            if (@($spQs | Where-Object { $_.PSObject.Properties.Name.Contains('placeAfterTable') -and $_.placeAfterTable }).Count) {
+                $qaIdx = @{}
+                foreach ($sq in $spQs) {
+                    for ($k = 0; $k -lt $paras.Count; $k++) {
+                        if ((Get-RunText $paras[$k] $pkg.Ns).IndexOf("$($sq.anchor)", [StringComparison]::OrdinalIgnoreCase) -ge 0) { $qaIdx[$sq.ref] = $k; break }
+                    }
+                }
+                foreach ($sq in @($spQs | Where-Object { $_.PSObject.Properties.Name.Contains('placeAfterTable') -and $_.placeAfterTable })) {
+                    if (-not $qaIdx.ContainsKey($sq.ref)) { continue }
+                    $from = $qaIdx[$sq.ref]
+                    $to = @($qaIdx.Values | Where-Object { $_ -gt $from } | Sort-Object | Select-Object -First 1)
+                    $qaRanges += ,@($from, $(if ($to.Count) { $to[0] } else { $paras.Count }))
+                }
+            }
             for ($i = 0; $i -lt $paras.Count; $i++) {
                 $txt = (Get-RunText $paras[$i] $pkg.Ns).Trim()
                 if ($txt -ne ($spPfx + $M.satisfactoryText) -and $txt -ne ($spPfx + $M.notSatisfactoryText)) { continue }
@@ -1301,6 +1321,7 @@ if ($M) {
                     # the rest of this document puts its answers in boxes, a
                     # loose line is a verdict that escaped into body text.
                     $looseLines++
+                    if (@($qaRanges | Where-Object { $i -gt $_[0] -and $i -lt $_[1] }).Count) { continue }
                     $fileLoose += ("{0}: '{1}'" -f $name,
                         (Get-RunText $prev $pkg.Ns).Trim().Substring(0,
                             [Math]::Min(46, (Get-RunText $prev $pkg.Ns).Trim().Length)))
@@ -2049,7 +2070,7 @@ foreach ($name in $markedExpected.Keys) {
                         $bn = $bodyNodes[$i]
                         if ($bn.LocalName -eq 'p') {
                             $bt = Get-RunText $bn $ns
-                            if (-not $cmtSeen -and $bt.Trim() -match '^Assessor (comments|Observations)') { $cmtSeen = $true; continue }
+                            if (-not $cmtSeen -and $bt.Trim() -match '^Assessor (comments|Observations|observation notes|notes)') { $cmtSeen = $true; continue }
                             if (-not $outM) {
                                 $om = [regex]::Match($bt, $INLOUTRX, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
                                 if ($om.Success) { $outM = $om; continue }
