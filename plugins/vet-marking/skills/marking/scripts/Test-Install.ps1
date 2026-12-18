@@ -171,7 +171,7 @@ if (Test-Path -LiteralPath $cache) {
 
 try {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
-    $probe = Invoke-RestMethod -Uri 'https://training.gov.au/api/training/CPCCOM1014?api-version=1.0&include=all' `
+    $probe = Invoke-RestMethod -Uri 'https://training.gov.au/api/v1/training/CPCCOM1014' `
                                -Method Get -TimeoutSec 20 -UseBasicParsing -Headers @{ Accept = 'application/json' }
     if ($probe -and $probe.PSObject.Properties.Name.Contains('preRequisites')) {
         Say 'PASS' 'TrainingGovAuLookup' 'the register answers and still returns a preRequisites object'

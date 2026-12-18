@@ -31,10 +31,13 @@ and for every unit it is ever asked about.
 The page's own JSON API, discovered by watching what the browser requests:
 
 ```
-https://training.gov.au/api/training/<UNITCODE>?api-version=1.0&include=all
+https://training.gov.au/api/v1/training/<UNITCODE>
 ```
 
-It returns, among much else:
+training.gov.au moved to its new site in December 2026. The old path
+(`/api/training/<UNITCODE>?api-version=1.0&include=all`) now returns 404; cached
+entries read before then still name it as their source, which is a true record of
+where they came from. The response shape is unchanged. It returns, among much else:
 
 ```jsonc
 "preRequisites": {
@@ -95,7 +98,7 @@ unit code, each carrying the endpoint it came from and the date it was read:
   "unit": "SITHPAT016",
   "status": "found",
   "prerequisites": [ { "code": "SITXFSA005", "title": "Use hygienic practices for food safety" } ],
-  "source": "https://training.gov.au/api/training/SITHPAT016?api-version=1.0&include=all",
+  "source": "https://training.gov.au/api/v1/training/SITHPAT016",
   "checkedOn": "2026-09-02"
 }
 ```

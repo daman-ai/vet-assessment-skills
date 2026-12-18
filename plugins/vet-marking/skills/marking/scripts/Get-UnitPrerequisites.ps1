@@ -15,8 +15,10 @@
 
   So it reads the JSON API the page itself calls:
 
-      https://training.gov.au/api/training/<CODE>?api-version=1.0&include=all
+      https://training.gov.au/api/v1/training/<CODE>
 
+  (training.gov.au's new site, Dec 2026; the old /api/training/<CODE>?api-version=1.0
+  path now returns 404, which this script reports as 'unknown', never Nil)
   which returns, among much else:
 
       "preRequisites": {
@@ -46,10 +48,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$ApiBase  = 'https://training.gov.au/api/training'
+$ApiBase  = 'https://training.gov.au/api/v1/training'
 $PageUrl  = 'https://training.gov.au/training/details/{0}/unitdetails'
 $code     = $Unit.ToUpper().Trim()
-$url      = "$ApiBase/$code`?api-version=1.0&include=all"
+$url      = "$ApiBase/$code"
 
 if (-not $CachePath) { $CachePath = Join-Path $PSScriptRoot '..\assets\prerequisites.cache.json' }
 
@@ -67,7 +69,7 @@ function Write-Cache {
     param($Table)
     $obj = [ordered]@{
         '_comment' = 'Cached training.gov.au Pre-requisite unit lookups, keyed by unit code. Each entry records the endpoint it came from and the date it was read, so a marking run is reproducible and an auditor can see when the check was made. Only successful lookups are cached: an unknown is never stored, because a cached unknown would look like an answer.'
-        '_endpoint' = "$ApiBase/<CODE>?api-version=1.0&include=all"
+        '_endpoint' = "$ApiBase/<CODE>"
     }
     foreach ($k in ($Table.Keys | Sort-Object)) { $obj[$k] = $Table[$k] }
     $dir = Split-Path -Parent $CachePath
